@@ -37,15 +37,8 @@
 .qualiopi-logo{flex:0 0 auto;margin:0;background:var(--white);padding:.75rem;width:220px}
 .qualiopi-logo img{display:block;width:100%;height:auto}
 .qualiopi-logo figcaption{margin-top:.4rem;font-size:.72rem;line-height:1.35;color:var(--ink-soft)}
-.program{border:1px solid var(--line);margin-top:var(--space-4)}
-.program__title{margin-top:var(--space-4);font-family:var(--font-body);font-size:.8rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
-.slot{display:grid;grid-template-columns:140px 1fr;border-top:1px solid var(--line)}
-.slot:first-child{border-top:none}
-.slot__time{background:var(--cream);padding:var(--space-3);font-family:var(--font-display);font-size:1.1rem;color:var(--navy);border-right:1px solid var(--line);white-space:nowrap}
-.slot__body{padding:var(--space-3)}
-.slot__body h3{font-family:var(--font-body);font-size:1.02rem;font-weight:600}
-.slot__body p{margin-top:.5rem;color:var(--ink-soft);font-size:.95rem}
 .fiche-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-4)}
+.fiche-grid--2{grid-template-columns:repeat(2,1fr)}
 .price-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:var(--space-5);align-items:center}
 .price{font-family:var(--font-display);font-size:clamp(2rem,4vw,2.8rem);color:var(--navy);line-height:1.1}
 .price small{display:block;font-family:var(--font-body);font-size:.95rem;color:var(--ink-soft);margin-top:.6rem}
@@ -56,7 +49,7 @@
 .faq summary{cursor:pointer;font-weight:600;color:var(--navy)}
 .faq details p{margin-top:.6rem;color:var(--ink-soft);font-size:.95rem;max-width:720px}
 @media (max-width:900px){.facts-grid{grid-template-columns:1fr 1fr}.fiche-grid{grid-template-columns:1fr 1fr}.price-grid{grid-template-columns:1fr}}
-@media (max-width:600px){.qualiopi-band--logo{flex-direction:column;align-items:flex-start}.facts-grid,.fiche-grid{grid-template-columns:1fr}.slot{grid-template-columns:1fr}.slot__time{border-right:none;border-bottom:1px solid var(--line);padding-block:.6rem}}
+@media (max-width:600px){.qualiopi-band--logo{flex-direction:column;align-items:flex-start}.facts-grid,.fiche-grid,.fiche-grid--2{grid-template-columns:1fr}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -157,25 +150,10 @@
     <div class="section-head reveal">
       <p class="eyebrow">Programme</p>
       <h2 class="section-title">Un parcours en 12 modules</h2>
-      <p class="section-lead">Six modules de fondations pour tous, puis six modules d'approfondissement adaptés à votre activité. Le programme ci-dessous est celui d'une entreprise du numérique ; nous l'ajustons à vos métiers avant le démarrage.</p>
     </div>
-    <p class="program__title reveal">Modules 1 à 6 — Les fondations</p>
-    <div class="program reveal">
-      <div class="slot"><div class="slot__time">Module 1</div><div class="slot__body"><h3>Menaces et cadre réglementaire</h3><p>Panorama des attaques visant les entreprises, NIS 2, RGPD, responsabilités de chacun.</p></div></div>
-      <div class="slot"><div class="slot__time">Module 2</div><div class="slot__body"><h3>Identités et hygiène numérique</h3><p>Gestionnaire de mots de passe, double authentification, clés d'accès.</p></div></div>
-      <div class="slot"><div class="slot__time">Module 3</div><div class="slot__body"><h3>Ingénierie sociale</h3><p>Phishing ciblé, faux président, fraude au virement, deepfakes.</p></div></div>
-      <div class="slot"><div class="slot__time">Module 4</div><div class="slot__body"><h3>Poste de travail et télétravail</h3><p>Chiffrement, mises à jour, VPN, sauvegardes.</p></div></div>
-      <div class="slot"><div class="slot__time">Module 5</div><div class="slot__body"><h3>Sécurité du cloud</h3><p>Comptes à privilèges, moindre privilège, journalisation, configuration.</p></div></div>
-      <div class="slot"><div class="slot__time">Module 6</div><div class="slot__body"><h3>Protection des données</h3><p>Chiffrement, pseudonymisation, anonymisation, données de test.</p></div></div>
-    </div>
-    <p class="program__title reveal">Modules 7 à 12 — L'approfondissement</p>
-    <div class="program reveal">
-      <div class="slot"><div class="slot__time">Module 7</div><div class="slot__body"><h3>Applications et secrets</h3><p>Clés d'API, dépôts de code, chaîne de déploiement, dépendances.</p></div></div>
-      <div class="slot"><div class="slot__time">Module 8</div><div class="slot__body"><h3>RGPD et sous-traitance</h3><p>Article 28, registre des traitements, analyse d'impact, clauses contractuelles.</p></div></div>
-      <div class="slot"><div class="slot__time">Module 9</div><div class="slot__body"><h3>IA générative et données</h3><p>Fuites d'informations par les prompts, usages encadrés, charte d'usage de l'IA.</p></div></div>
-      <div class="slot"><div class="slot__time">Module 10</div><div class="slot__body"><h3>Accès aux systèmes et aux environnements clients</h3><p>Comptes nominatifs, accès sécurisés, réversibilité, fin de mission.</p></div></div>
-      <div class="slot"><div class="slot__time">Module 11</div><div class="slot__body"><h3>Incident et gestion de crise</h3><p>Premiers gestes, notification à la CNIL sous 72 h, simulation de crise « fuite de données ».</p></div></div>
-      <div class="slot"><div class="slot__time">Module 12</div><div class="slot__body"><h3>Plan de sécurité de l'entreprise</h3><p>Priorités, politique de sécurité simplifiée, évaluation finale.</p></div></div>
+    <div class="fiche-grid fiche-grid--2 reveal">
+      <div class="value-item"><h3>Modules 1 à 6 — Les fondations</h3><p>Pour tous les collaborateurs : les attaques et les règles de base, du phishing aux fraudes, des mots de passe au poste de travail, jusqu'à la protection des données.</p></div>
+      <div class="value-item"><h3>Modules 7 à 12 — L'approfondissement</h3><p>Adapté à votre activité et à vos outils, jusqu'à la gestion de crise et au plan de sécurité de l'entreprise. Le programme détaillé est remis avec le devis.</p></div>
     </div>
   </div>
 </section>
