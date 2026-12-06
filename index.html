@@ -26,6 +26,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="style-additions.css">
+<style>
+.hero h1.hero-title--duo{font-size:clamp(1.9rem,3.8vw,2.7rem);line-height:1.2}
+.hero .hero-inner{max-width:860px}
+.hero-title--duo span{display:block}
+.hero-title--duo span+span{margin-top:.35em;color:var(--gold-light)}
+.hero-title--duo + .hero-actions{margin-top:var(--space-4)}
+</style>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -164,8 +171,7 @@
 <section class="hero">
   <div class="container hero-inner">
     <p class="eyebrow eyebrow--light">Conseil SI · Cybersécurité · IA · Formation — PME, ETI, collectivités</p>
-    <h1>Faites avancer vos projets numériques, sans prendre de risques.</h1>
-    <p class="lead">Systèmes d'information, cybersécurité, intelligence artificielle : nous cadrons vos projets, protégeons vos données et formons vos équipes.</p>
+    <h1 class="hero-title--duo"><span>La performance est votre priorité.</span> <span>L’innovation et la sécurité de vos données sont au cœur de notre métier.</span></h1>
     <div class="hero-actions">
       <a href="services.html" class="btn btn--primary">Découvrir nos expertises</a>
       <a href="formations.html" class="btn btn--outline-light">Nos formations</a>
