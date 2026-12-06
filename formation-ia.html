@@ -33,6 +33,10 @@
 .fact strong{font-weight:600;color:var(--navy)}
 .qualiopi-band{display:flex;gap:var(--space-2);align-items:flex-start;border-left:3px solid var(--gold);padding:var(--space-2) var(--space-3);background:var(--cream);margin-top:var(--space-3);max-width:760px}
 .qualiopi-band p{margin:0;font-size:.95rem}
+.qualiopi-band--logo{align-items:center}
+.qualiopi-logo{flex:0 0 auto;margin:0;background:var(--white);padding:.75rem;width:220px}
+.qualiopi-logo img{display:block;width:100%;height:auto}
+.qualiopi-logo figcaption{margin-top:.4rem;font-size:.72rem;line-height:1.35;color:var(--ink-soft)}
 .program{border:1px solid var(--line);margin-top:var(--space-4)}
 .slot{display:grid;grid-template-columns:120px 1fr;border-top:1px solid var(--line)}
 .slot:first-child{border-top:none}
@@ -53,7 +57,7 @@
 .faq summary{cursor:pointer;font-weight:600;color:var(--navy)}
 .faq details p{margin-top:.6rem;color:var(--ink-soft);font-size:.95rem;max-width:720px}
 @media (max-width:900px){.facts-grid{grid-template-columns:1fr 1fr}.fiche-grid{grid-template-columns:1fr 1fr}.price-grid{grid-template-columns:1fr}}
-@media (max-width:600px){.facts-grid,.fiche-grid{grid-template-columns:1fr}.slot{grid-template-columns:1fr}.slot__time{border-right:none;border-bottom:1px solid var(--line);padding-block:.6rem}}
+@media (max-width:600px){.qualiopi-band--logo{flex-direction:column;align-items:flex-start}.facts-grid,.fiche-grid{grid-template-columns:1fr}.slot{grid-template-columns:1fr}.slot__time{border-right:none;border-bottom:1px solid var(--line);padding-block:.6rem}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -125,9 +129,12 @@
     <div class="qualiopi-band reveal">
       <p><strong>Financement via votre OPCO.</strong> Cette formation est éligible à une prise en charge par votre opérateur de compétences. Nous préparons le dossier de financement et la convention de formation avec vous, avant la session.</p>
     </div>
-    <div class="qualiopi-band reveal">
-      <!-- Logo Qualiopi officiel à insérer ici (fichier fourni par le certificateur) -->
-      <p><strong>Organisme de formation certifié Qualiopi.</strong> La certification qualité a été délivrée au titre de la catégorie d'action suivante : actions de formation. Déclaration d'activité enregistrée sous le numéro 11757776475 auprès du préfet de région Île-de-France. Cet enregistrement ne vaut pas agrément de l'État.</p>
+    <div class="qualiopi-band qualiopi-band--logo reveal">
+      <figure class="qualiopi-logo">
+        <img src="qualiopi-logo.png" width="273" height="139" alt="Logo Qualiopi, processus certifié, République française" loading="lazy">
+        <figcaption>La certification qualité a été délivrée au titre de la catégorie d'action suivante : actions de formation.</figcaption>
+      </figure>
+      <p><strong>Organisme de formation certifié Qualiopi.</strong> Déclaration d'activité enregistrée sous le numéro 11757776475 auprès du préfet de région Île-de-France. Cet enregistrement ne vaut pas agrément de l'État.</p>
     </div>
   </div>
 </section>
