@@ -1,8 +1,8 @@
 # Ezyd Auto — section automobile
 
+Plateforme d'achat et de vente de voitures d'occasion entre particuliers et professionnels.
 
 Ce dossier contient la section auto du site. Contrairement au site vitrine (HTML statique sur IONOS), elle a besoin d'un serveur Node.js et d'une base PostgreSQL : elle s'héberge à part, par exemple sur `auto.avensconseil.com` (Vercel, Render, Railway… avec dossier racine `auto/web`). Le dossier `auto/` est exclu du déploiement du site vitrine (`deploy.sh`) et bloqué par `auto/.htaccess`.
-Plateforme d'achat et de vente de voitures d'occasion entre particuliers et professionnels.
 
 | Dossier   | Contenu |
 |-----------|---------|
