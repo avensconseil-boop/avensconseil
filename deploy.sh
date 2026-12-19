@@ -52,6 +52,7 @@ set ftp:ssl-force true
 set ssl:verify-certificate true
 mirror --reverse --dry-run --verbose \
        --exclude-glob deploy.sh \
+       --exclude-glob auto/ \
        --exclude-glob .git/ \
        --exclude-glob .DS_Store \
        "$LOCAL_DIR" "$REMOTE_DIR"
@@ -72,6 +73,7 @@ set ftp:ssl-force true
 set ssl:verify-certificate true
 mirror --reverse --verbose --parallel=4 \
        --exclude-glob deploy.sh \
+       --exclude-glob auto/ \
        --exclude-glob .git/ \
        --exclude-glob .DS_Store \
        "$LOCAL_DIR" "$REMOTE_DIR"

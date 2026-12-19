@@ -101,3 +101,10 @@ Déposez les fichiers à la racine du webspace.
 - **Textes** : rédigés en l'état, à valider ou remplacer
 - **Formulaire** : ouvre la messagerie du visiteur (`mailto`), sans envoi côté serveur
 - **Mentions légales** : page absente, obligatoire pour un site professionnel en France
+
+---
+
+## Section auto (`auto/`)
+
+Plateforme d'annonces automobiles « Ezyd Auto » (site web + API Next.js, app mobile Expo). Elle ne fait **pas** partie du site statique : elle s'héberge à part (ex. `auto.avensconseil.com`). Voir `auto/README.md`.
+Avec Deploy Now, indiquez `auto/` dans les fichiers exclus de la publication.
