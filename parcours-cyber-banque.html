@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sensibilisation cybersécurité · Parcours découverte</title>
+<meta name="description" content="Parcours découverte Avens Conseil : sensibilisation à la cybersécurité pour la banque de détail, adaptée à chaque métier.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f8f7f4,#12152a);--paper:light-dark(#ffffff,#1b1f38);--tint:light-dark(#eeece6,#242944);
+--ink:light-dark(#1d2033,#ecebe6);--mute:light-dark(#5d6174,#a9abbb);--line:light-dark(#dedbd2,#2f3452);
+--navy:#1d2033;--gold:#b8963e;--goldt:light-dark(#8a6d22,#d4b465);--ok:light-dark(#1f6e4a,#6fd0a2);--ko:light-dark(#a3302a,#f08a80);
+--okbg:light-dark(#e6f2ec,#173a2c);--kobg:light-dark(#f8e7e5,#3d1f22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Lato,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.08;margin:0 0 .4em;font-variant-numeric:lining-nums}
+h1{font-size:clamp(36px,5vw,52px)}h2{font-size:clamp(30px,3.6vw,42px)}h3{font-size:24px}
+p{margin:0 0 1em;max-width:68ch}
+a{color:var(--goldt)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;display:flex;align-items:center;gap:18px;padding:10px max(3vw,16px)}
+.wm{height:44px;width:auto;flex:none;display:block}
+.mt{flex:1;font-size:14px;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pb{height:4px;background:#2c3150}.pb i{display:block;height:100%;width:0;background:var(--gold);transition:width .4s}
+.wrap{display:grid;grid-template-columns:270px minmax(0,1fr);max-width:1320px;margin:0 auto}
+nav{position:sticky;top:64px;align-self:start;padding:28px 18px 28px max(2vw,16px);max-height:calc(100vh - 64px);overflow:auto}
+nav p{font-size:13px;color:var(--mute);margin:0 0 10px}
+nav ol{list-style:none;margin:0;padding:0}
+nav button{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:none;border:0;color:var(--ink);padding:9px 10px;border-radius:8px;font-size:15px;line-height:1.35;min-height:44px}
+nav button:hover{background:var(--tint)}
+nav button[aria-current=true]{background:var(--paper);box-shadow:0 1px 3px #0002;font-weight:700}
+nav .ck{flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:12px;color:#fff;margin-top:1px}
+nav .done .ck{background:var(--gold);border-color:var(--gold)}
+nav .dur{display:block;font-size:12.5px;color:var(--mute);font-weight:400}
+main{padding:28px max(4vw,16px) 60px;min-height:80vh}
+section.ch{display:none;max-width:920px}
+section.ch.on{display:block;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.kick{color:var(--goldt);font-weight:700;font-size:14px;margin-bottom:6px}
+.lead{font-size:19px;color:var(--mute);max-width:62ch}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:40px;padding-top:22px;border-top:1px solid var(--line);flex-wrap:wrap}
+.btn{border:0;border-radius:999px;padding:12px 24px;min-height:46px;font-weight:700;background:var(--navy);color:#fff}
+.btn.gold{background:var(--gold);color:#1d2033}
+:root[data-theme=dark] .btn{background:var(--gold);color:#1d2033}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .btn{background:var(--gold);color:#1d2033}}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:default}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin:18px 0 26px}
+.cards.c4{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+.card{background:var(--paper);border-radius:12px;padding:18px 20px;box-shadow:0 1px 3px #0000000f,0 4px 14px #0000000a}
+.card h3{font-size:22px;margin-bottom:.3em}
+.card p{margin:0;font-size:15.5px;color:var(--mute)}
+.num{font-family:"Cormorant Garamond",Georgia,serif;font-size:50px;font-weight:700;line-height:1;color:var(--goldt);font-variant-numeric:lining-nums}
+.src{font-size:13px;color:var(--mute);margin-top:6px}
+.note{background:var(--tint);border-radius:12px;padding:18px 22px;margin:22px 0}
+.note strong{color:var(--goldt)}
+ul.tick{padding:0;list-style:none;margin:0 0 1em}
+ul.tick li{padding-left:30px;position:relative;margin-bottom:8px;max-width:68ch}
+ul.tick li::before{content:"";position:absolute;left:4px;top:.55em;width:12px;height:12px;border-radius:50%;border:3px solid var(--gold)}
+.steps{display:grid;gap:8px;margin:14px 0 26px}
+.step{display:grid;grid-template-columns:150px minmax(0,1fr) 70px;gap:14px;align-items:center;font-size:15px}
+.step b{font-family:"Cormorant Garamond",Georgia,serif;font-size:22px;color:var(--goldt);text-align:right;font-variant-numeric:lining-nums}
+.bar{background:var(--tint);border-radius:8px;overflow:hidden;height:34px}
+.bar span{display:flex;align-items:center;height:100%;background:var(--navy);color:#fff;padding:0 12px;font-size:14px;border-radius:8px;white-space:nowrap;overflow:hidden}
+:root[data-theme=dark] .bar span{background:#3a4070}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .bar span{background:#3a4070}}
+.foot{font-size:13px;color:var(--mute);margin-top:30px}
+@media(max-width:900px){
+ .wrap{grid-template-columns:minmax(0,1fr)}
+ nav{position:static;max-height:none;padding:12px 16px 0}
+ nav p{display:none}
+ nav ol{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px}
+ nav li{flex:none}
+ nav button{width:auto;white-space:nowrap;background:var(--tint)}
+ nav .dur{display:none}
+ .mt{display:none}
+}
+@media(max-width:560px){.step{grid-template-columns:minmax(0,1fr) 60px}.step .bar{grid-column:1/-1;grid-row:2}}
+</style>
+<header class="top">
+ <img class="wm" src="logo-avens-clair.webp" alt="Avens Conseil" width="95" height="44">
+ <div class="mt">Sensibilisation à la cybersécurité · Parcours découverte · Édition banque de détail</div>
+</header>
+<div class="pb" aria-hidden="true"><i id="pbar"></i></div>
+<div class="wrap">
+<nav aria-label="Sommaire du parcours"><p>Sommaire · environ 40 min</p><ol id="toc"></ol></nav>
+<main id="main">
+
+<style>
+.hero{background:var(--navy);color:#fff;border-radius:14px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);overflow:hidden;margin-bottom:30px}
+.hero .tx{padding:clamp(24px,4vw,44px)}
+.hero h1{color:#fff}
+.hero .lead{color:#c9cad6}
+.hero .kick{color:var(--gold)}
+.hero svg{width:100%;height:100%;min-height:260px;display:block}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}.hero svg{min-height:220px;max-height:260px}}
+</style>
+<section class="ch" id="accueil" data-t="Accueil" data-d="2 min">
+ <div class="hero"><div class="tx">
+  <div class="kick">Parcours découverte · Préparé pour la Caisse d'Epargne Côte d'Azur</div>
+  <h1>Fraudes et cyberattaques : chaque métier de la banque a ses pièges</h1>
+  <p class="lead">Faux conseiller, voix clonée d'un dirigeant, faux notaire, faux fournisseur : les fraudeurs ne visent pas la technique, ils visent les personnes. Découvrez en 40 minutes comment nous formons chaque population à reconnaître la manœuvre et à vérifier avant d'agir.</p>
+  <button class="btn gold" data-go="next">Commencer le parcours</button>
+ </div>
+ <svg viewBox="0 0 400 300" role="img" aria-label="Une caisse régionale au centre, entourée de ses populations : direction, conseillers particuliers, conseillers professionnels, gestionnaires et siège, chacune visée par une fraude différente">
+  <defs><radialGradient id="gl" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#b8963e" stop-opacity=".35"/><stop offset="1" stop-color="#b8963e" stop-opacity="0"/></radialGradient></defs>
+  <rect width="400" height="300" fill="#181b2e"/><circle cx="200" cy="150" r="140" fill="url(#gl)"/>
+  <g fill="none" stroke="#b8963e" stroke-opacity=".35"><circle cx="200" cy="150" r="56"/><circle cx="200" cy="150" r="96" stroke-dasharray="3 6"/></g>
+  <g stroke="#8d93b8" stroke-width="1.4"><line x1="200" y1="150" x2="200" y2="58"/><line x1="200" y1="150" x2="292" y2="120"/><line x1="200" y1="150" x2="258" y2="228"/><line x1="200" y1="150" x2="142" y2="228"/><line x1="200" y1="150" x2="108" y2="120"/></g>
+  <g fill="#2a2f50" stroke="#8d93b8"><circle cx="200" cy="58" r="19"/><circle cx="292" cy="120" r="19"/><circle cx="258" cy="228" r="19"/><circle cx="142" cy="228" r="19"/><circle cx="108" cy="120" r="19"/></g>
+  <g fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+   <g transform="translate(191 49) scale(.75)"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/><path d="M9 14l3 3 3-3"/></g>
+   <g transform="translate(283 111) scale(.75)"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2"/></g>
+   <g transform="translate(249 219) scale(.75)"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/></g>
+   <g transform="translate(133 219) scale(.75)"><path d="M4 21V7l8-4 8 4v14"/><path d="M9 21v-6h6v6"/></g>
+   <g transform="translate(99 111) scale(.75)"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></g>
+  </g>
+  <g font-family="Lato,Arial" font-size="10.5" fill="#d9dae3" text-anchor="middle"><text x="200" y="92">Direction</text><text x="300" y="154">Conseillers pro</text><text x="258" y="262">Gestionnaires</text><text x="142" y="262">Siège</text><text x="100" y="154">Conseillers</text></g>
+  <circle cx="200" cy="150" r="32" fill="#1d2033" stroke="#b8963e" stroke-width="2"/>
+  <g transform="translate(184 133) scale(1.35)" fill="none" stroke="#b8963e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-5 9 5"/><path d="M5 9v8M10 9v8M14 9v8M19 9v8"/><path d="M3 19h18"/></g>
+  <g fill="#e2725b" font-family="Lato,Arial" font-size="10.5"><text x="14" y="24">Faux conseiller</text><text x="386" y="24" text-anchor="end">Voix clonée</text><text x="14" y="292">Faux notaire</text><text x="386" y="292" text-anchor="end">Faux fournisseur</text></g>
+  <g stroke="#e2725b" stroke-width="2" stroke-dasharray="4 4" fill="none"><path d="M44 32l40 52"/><path d="M356 32l-40 52"/><path d="M44 278l60-30"/><path d="M356 278l-60-30"/></g>
+ </svg></div>
+ <h2>À l'issue du parcours, vous saurez</h2>
+ <div class="cards c4"><div class="card"><h3>Repérer</h3><p>les manœuvres qui visent la banque à travers ses clients et à travers ses collaborateurs.</p></div><div class="card"><h3>Vérifier</h3><p>une demande par un contre-appel à un numéro connu, sans jamais utiliser les coordonnées fournies.</p></div><div class="card"><h3>Réagir</h3><p>face à un client victime, à une demande urgente d'un dirigeant ou à un incident.</p></div><div class="card"><h3>Adapter</h3><p>la formation à chaque population : conseillers, gestionnaires, siège, direction, COS.</p></div></div>
+ <h2>Déroulé du parcours</h2>
+ <div class="steps">
+  <div class="step"><span>Comprendre</span><div class="bar"><span style="width:25%">Menace et parade</span></div><b>10 min</b></div>
+  <div class="step"><span>Pratiquer</span><div class="bar"><span style="width:25%">Mises en situation</span></div><b>10 min</b></div>
+  <div class="step"><span>Découvrir</span><div class="bar"><span style="width:20%">Un parcours par métier</span></div><b>8 min</b></div>
+  <div class="step"><span>Valider</span><div class="bar"><span style="width:30%">Fiche réflexe, quiz, dispositif</span></div><b>12 min</b></div>
+ </div>
+ <p>Ce parcours est un extrait de démonstration : dans le dispositif définitif, les cas pratiques sont construits à partir de vos procédures internes. Votre progression est enregistrée dans ce navigateur. Le quiz est validé à partir de <strong>80 %</strong> de bonnes réponses.</p>
+ <div class="pager"><span></span><button class="btn" data-go="next">Chapitre 1 →</button></div>
+</section>
+
+<section class="ch" id="c1" data-t="1. La banque, une double cible" data-d="5 min">
+ <div class="kick">Chapitre 1</div>
+ <h2>Une banque est visée deux fois : à travers ses clients et à travers ses collaborateurs</h2>
+ <p class="lead">Les fraudeurs se font passer pour la banque auprès de ses clients, et pour des clients, des dirigeants ou des partenaires auprès de ses équipes. Dans les deux cas, ils exploitent la confiance.</p>
+ <div class="cards">
+  <div class="card"><div class="num">516 M€</div><p>de fraude par manipulation sur les moyens de paiement en France en 2025, soit +34 % en un an.</p><div class="src">Observatoire de la sécurité des moyens de paiement, rapport 2025, sept. 2026</div></div>
+  <div class="card"><div class="num">41,6 %</div><p>de la fraude totale aux moyens de paiement. La forme la plus fréquente : le faux conseiller bancaire.</p><div class="src">Même source</div></div>
+  <div class="card"><div class="num">DORA</div><p>Depuis le 17 janvier 2025 : modules obligatoires de sensibilisation pour tout le personnel, formation régulière de l'organe de direction.</p><div class="src">Règlement (UE) 2022/2554, art. 13 §6 et art. 5 §4</div></div>
+ </div>
+ <h3>Les quatre leviers de toute manipulation</h3>
+ <div class="cards c4"><div class="card"><h3>L'urgence</h3><p>« Avant la clôture », « dans l'heure » : on ne vous laisse pas le temps de réfléchir.</p></div><div class="card"><h3>L'autorité</h3><p>Un membre du Directoire, un gros client professionnel, un notaire : on n'ose pas dire non.</p></div><div class="card"><h3>Le secret</h3><p>« Opération confidentielle » : on vous coupe de ceux qui pourraient vous alerter.</p></div><div class="card"><h3>La serviabilité</h3><p>Un client en détresse, un collègue bloqué : aider est votre métier, les fraudeurs le savent.</p></div></div>
+ <div class="note"><strong>À retenir.</strong> Quand urgence, autorité et secret sont réunis, ce n'est plus le moment d'agir : c'est le moment de vérifier.</div>
+ <div class="pager"><button class="btn ghost" data-go="prev">← Précédent</button><button class="btn" data-go="next">Chapitre 2 →</button></div>
+</section>
+
+<style>
+ol.flow{list-style:none;counter-reset:fl;padding:0;margin:16px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+ol.flow li{counter-increment:fl;background:var(--paper);border-radius:12px;padding:16px 18px;box-shadow:0 1px 3px #0000000f}
+ol.flow li::before{content:counter(fl);display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:30px;font-weight:700;color:var(--goldt);line-height:1;margin-bottom:6px;font-variant-numeric:lining-nums}
+ol.flow b{display:block;margin-bottom:4px}ol.flow span{font-size:15px;color:var(--mute)}
+.kv{display:grid;grid-template-columns:220px minmax(0,1fr);gap:10px 18px;margin:10px 0 16px}
+.kv dt{font-weight:700;color:var(--goldt)}.kv dd{margin:0}
+.big{background:var(--navy);color:#fff;border-radius:14px;padding:26px 30px;margin:24px 0;font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(24px,3vw,32px);line-height:1.2}
+.big span{color:var(--gold)}
+@media(max-width:700px){.kv{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="ch" id="c2" data-t="2. La parade universelle" data-d="5 min">
+ <div class="kick">Chapitre 2</div>
+ <h2>Vérifier par un autre canal, et ne jamais décider seul</h2>
+ <p class="lead">Un numéro affiché peut être usurpé, une voix se clone en quelques secondes, une visio peut être truquée. Personne ne peut détecter à coup sûr la fraude. Une procédure appliquée sans exception, si.</p>
+ <h3>Le contre-appel, en quatre règles</h3>
+ <ol class="flow"><li><b>Ne pas vérifier dans le canal de la demande</b><span>Ni en répondant à l'e-mail, ni en rappelant le numéro qui vient d'appeler.</span></li><li><b>Chercher le numéro soi-même</b><span>Dossier client, annuaire interne, contrat, site officiel : une source connue avant la demande.</span></li><li><b>Parler à une personne connue</b><span>Pas à « l'assistante », « l'avocat » ou « le service fraude » proposé par l'interlocuteur.</span></li><li><b>Tracer</b><span>Noter qui a été appelé, quand, et ce qui a été confirmé.</span></li></ol>
+ <h3>La double validation, appliquée à la banque</h3>
+ <dl class="kv"><dt>Changement de RIB</dt><dd>Client, fournisseur, notaire ou salarié : contre-appel au numéro connu du dossier, puis validation par une seconde personne.</dd><dt>Virement inhabituel, plafond, bénéficiaire</dt><dd>Vérification auprès du client par un canal connu, selon la procédure de la Caisse, quel que soit le degré d'urgence.</dd><dt>Information sur un client</dt><dd>Jamais communiquée sans identification conforme à la procédure, quel que soit l'interlocuteur.</dd><dt>Code, mot de passe, authentification</dt><dd>Jamais communiqués, jamais demandés : ni la banque, ni le support informatique ne les demandent.</dd></dl>
+ <div class="note"><strong>Un cas réel.</strong> En 2024, un employé du bureau de Hong Kong du groupe Arup participe à une visioconférence avec son directeur financier et plusieurs collègues. Tous sont des deepfakes. Il effectue 15 virements, pour environ 25 millions de dollars. Un contre-appel à un numéro connu aurait suffi.</div>
+ <div class="big">Le droit de vérifier : <span>personne ne devrait se voir reprocher d'avoir pris cinq minutes pour vérifier une demande, même venant de la direction.</span></div>
+ <div class="pager"><button class="btn ghost" data-go="prev">← Précédent</button><button class="btn" data-go="next">Mises en situation →</button></div>
+</section>
+
+<style>
+.q{background:var(--paper);border-radius:12px;padding:20px 22px;margin-bottom:16px;box-shadow:0 1px 3px #0000000f}
+.q .tag{display:inline-block;background:var(--tint);color:var(--goldt);font-weight:700;font-size:13px;border-radius:999px;padding:4px 12px;margin-bottom:10px}
+.q .ctx{background:var(--tint);border-radius:10px;padding:14px 16px;margin:8px 0 14px;font-size:15.5px}
+.q h3{font-size:22px}
+.opts{display:grid;gap:8px}
+.opts button{border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;padding:11px 14px;min-height:46px;text-align:left;font-size:15.5px;display:flex;gap:12px;align-items:flex-start}
+.opts button .l{flex:none;width:26px;height:26px;border-radius:50%;background:var(--tint);display:grid;place-items:center;font-weight:700;font-size:13px}
+.opts button:hover:not(:disabled){border-color:var(--gold)}
+.opts button[aria-pressed=true]{border-color:var(--navy);background:var(--tint)}
+:root[data-theme=dark] .opts button[aria-pressed=true]{border-color:var(--gold)}
+.opts button.good{border-color:var(--ok);background:var(--okbg)}
+.opts button.bad{border-color:var(--ko);background:var(--kobg)}
+.opts button:disabled{cursor:default}
+.fbk{margin-top:12px;padding:12px 16px;border-radius:10px;font-size:15.5px}
+.fbk.good{background:var(--okbg)}.fbk.bad{background:var(--kobg)}
+.fbk b{display:block}
+</style>
+<section class="ch" id="pratique" data-t="3. Mises en situation par métier" data-d="10 min">
+ <div class="kick">Chapitre 3 · Mises en situation</div>
+ <h2>Cinq métiers, cinq manipulations : à vous de les déjouer</h2>
+ <p class="lead">Chaque situation est tirée d'un mode opératoire réel et correspond à une population de la Caisse. Choisissez la meilleure réaction, puis lisez l'explication.</p>
+ <div id="cases"></div>
+ <div class="pager"><button class="btn ghost" data-go="prev">← Précédent</button><button class="btn" data-go="next">Un parcours par métier →</button></div>
+</section>
+
+<style>
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0 0}
+.tabs button{border:0;border-radius:10px 10px 0 0;padding:12px 16px;min-height:46px;background:var(--tint);color:var(--ink);font-weight:700;font-size:15px}
+.tabs button[aria-selected=true]{background:var(--paper);color:var(--goldt)}
+.panel{background:var(--paper);border-radius:0 12px 12px 12px;padding:22px 24px;box-shadow:0 1px 3px #0000000f}
+.panel .sub{color:var(--mute);margin-top:-6px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:8px 28px;margin:14px 0 4px}
+.pgrid h4{margin:0 0 10px;font-size:14px;color:var(--goldt)}
+.vol{display:grid;gap:8px;margin:14px 0 6px}
+.vol .step{grid-template-columns:220px minmax(0,1fr) 70px}
+@media(max-width:560px){.vol .step{grid-template-columns:minmax(0,1fr) 60px}}
+</style>
+<section class="ch" id="profils" data-t="4. Un parcours pour chaque métier" data-d="8 min">
+ <div class="kick">Chapitre 4 · Adaptation par population</div>
+ <h2>Un tronc commun pour tous, des modules et des ateliers propres à chaque métier</h2>
+ <p class="lead">Un conseiller en agence, un gestionnaire de back-office et un membre du Directoire ne sont pas visés de la même façon. Choisissez une population pour voir comment le parcours s'adapte.</p>
+ <div class="tabs" role="tablist" id="ptabs" aria-label="Populations"></div>
+ <div class="panel" role="tabpanel" id="ppanel" tabindex="0"></div>
+ <h3 style="margin-top:30px">Volume de formation indicatif par population</h3>
+ <div class="vol" id="vol"></div>
+ <p class="src">Durées indicatives, ajustées avec la Direction des ressources humaines et le RSSI selon les priorités, les volumes et le calendrier de la Caisse.</p>
+ <div class="pager"><button class="btn ghost" data-go="prev">← Précédent</button><button class="btn" data-go="next">Fiche réflexe →</button></div>
+</section>
+
+<style>
+.fiche{counter-reset:f;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:10px 22px;margin:18px 0}
+.fiche div{counter-increment:f;display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;background:var(--paper);border-radius:10px;padding:12px 14px;font-size:15.5px}
+.fiche div::before{content:counter(f);font-family:"Cormorant Garamond",Georgia,serif;font-size:30px;font-weight:700;color:var(--goldt);line-height:1;text-align:center;font-variant-numeric:lining-nums}
+</style>
+<section class="ch" id="fiche" data-t="Fiche réflexe" data-d="3 min">
+ <div class="kick">Fiche pratique</div>
+ <h2>Les 10 réflexes du collaborateur de banque</h2>
+ <p class="lead">Dans le dispositif complet, chaque collaborateur reçoit cette fiche, adaptée aux procédures et aux outils de la Caisse.</p>
+ <div class="fiche"><div>Urgence, autorité, secret réunis : je m'arrête et je vérifie.</div><div>Un numéro affiché, une voix ou un visage en visio ne prouvent pas une identité.</div><div>Je ne vérifie jamais dans le canal de la demande : je rappelle à un numéro connu.</div><div>Tout changement de RIB, client, fournisseur, notaire ou salarié, déclenche un contre-appel et une double validation.</div><div>Je ne communique jamais un code, un mot de passe ou une donnée client sur la seule foi d'un appel ou d'un e-mail.</div><div>Je ne me connecte jamais depuis un lien, un SMS ou un QR code reçu.</div><div>Je signale tout message suspect, même si je n'ai pas cliqué.</div><div>Face à un client victime, j'agis vite selon la procédure, je sécurise ses accès et je ne l'accuse pas.</div><div>Je protège les données clients comme l'exige le secret bancaire : jamais hors des outils autorisés, jamais dans un outil d'IA non validé.</div><div>J'ai le droit de dire « je vérifie et je vous rappelle », même à la direction.</div></div>
+ <h3>Ressources de référence</h3>
+ <ul class="tick"><li>Fiches pratiques et assistance aux victimes : <a href="https://www.cybermalveillance.gouv.fr" target="_blank" rel="noopener">cybermalveillance.gouv.fr</a></li><li>Signaler un site, un e-mail ou un SMS frauduleux : <a href="https://www.internet-signalement.gouv.fr" target="_blank" rel="noopener">internet-signalement.gouv.fr</a> et le 33700 pour les SMS</li><li>Rapports de l'Observatoire de la sécurité des moyens de paiement : <a href="https://www.banque-france.fr" target="_blank" rel="noopener">banque-france.fr</a></li><li>ANSSI, menaces et recommandations : <a href="https://cyber.gouv.fr" target="_blank" rel="noopener">cyber.gouv.fr</a></li></ul>
+ <div class="pager"><button class="btn ghost" data-go="prev">← Précédent</button><button class="btn" data-go="next">Quiz de validation →</button></div>
+</section>
+
+<style>
+.score{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center;background:var(--navy);color:#fff;border-radius:14px;padding:24px 28px;margin:10px 0 24px}
+.score .num{color:var(--gold);font-size:64px}
+.score p{margin:0;color:#d6d7e0}
+.score h3{color:#fff}
+@media(max-width:520px){.score{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="ch" id="quiz" data-t="Quiz de validation" data-d="5 min">
+ <div class="kick">Évaluation · seuil de réussite 80 %</div>
+ <h2>Quiz de validation</h2>
+ <p class="lead">8 questions, une seule bonne réponse par question. Il faut 7 bonnes réponses pour valider. Vous pouvez recommencer autant que nécessaire.</p>
+ <div id="qres"></div><div id="qz"></div>
+ <div class="pager"><button class="btn ghost" data-go="prev">← Précédent</button><button class="btn gold" id="qok" disabled>Valider mes réponses</button></div>
+</section>
+
+<style>
+.arch{display:grid;gap:10px;margin:16px 0}
+.arch .r{display:grid;grid-template-columns:230px minmax(0,1fr);gap:18px;background:var(--paper);border-radius:12px;padding:16px 20px;box-shadow:0 1px 3px #0000000f}
+.arch .r h3{font-size:22px;margin:0}
+.arch .r p{margin:0;font-size:15.5px}
+.arch .r small{display:block;color:var(--mute);font-size:13.5px;margin-top:4px}
+.contact{background:var(--navy);color:#fff;border-radius:14px;padding:26px 30px;margin:26px 0 0}
+.contact h3{color:#fff}.contact p{color:#d6d7e0;margin-bottom:.4em}.contact b{color:var(--gold)}
+@media(max-width:700px){.arch .r{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="ch" id="dispositif" data-t="Le dispositif complet" data-d="3 min">
+ <div class="kick">Et ensuite</div>
+ <h2>Le dispositif complet, construit avec la Caisse</h2>
+ <p class="lead">Ce parcours découverte en donne un aperçu. Le dispositif définitif s'articule avec les formations déjà en place et s'appuie sur vos procédures, vos outils et vos cas réels.</p>
+ <div class="arch">
+  <div class="r"><div><h3>Tronc commun</h3><small>Tous les collaborateurs</small></div><p>6 modules en ligne de 30 minutes : ingénierie sociale ; hameçonnage par e-mail, SMS et QR code ; contre-appel et double validation ; mots de passe et authentification ; données clients et secret bancaire ; réagir à un incident. Quiz de validation à 80 % pour chaque module.</p></div>
+  <div class="r"><div><h3>Modules métiers</h3><small>Par population</small></div><p>1 heure en ligne par métier : fraude au faux conseiller, fraude au président chez les clients professionnels, documents falsifiés, faux fournisseurs, recrutement à distance, responsabilités de la direction.</p></div>
+  <div class="r"><div><h3>Ateliers pratiques</h3><small>Présentiel ou classe virtuelle</small></div><p>Jeux de rôle, tri de vrais et faux dossiers, démonstrations de voix clonée, en petits groupes, en agence, au siège ou à distance.</p></div>
+  <div class="r"><div><h3>Exercice de crise</h3><small>CODIR et Directoire</small></div><p>Simulation sur table d'une attaque par rançongiciel : décisions, continuité d'activité, communication, notifications.</p></div>
+  <div class="r"><div><h3>Phishing simulé</h3><small>En option, avec le RSSI</small></div><p>Campagnes d'e-mails piégés avant et après la formation pour mesurer les progrès, avec restitution collective et anonyme.</p></div>
+  <div class="r"><div><h3>Suivi et preuves</h3><small>Ressources humaines et contrôle interne</small></div><p>Taux de réalisation, résultats des quiz et des campagnes, attestations : des éléments exploitables pour démontrer la sensibilisation du personnel prévue par DORA.</p></div>
+ </div>
+ <div class="contact"><h3>Échangeons sur vos priorités</h3><p>Vanessa Bobezeau, Présidente d'Avens Conseil</p><p><b>vanessa.bobezeau@avensconseil.com</b> · <b>+33 7 59 55 80 07</b></p></div>
+ <p class="foot">Avens Conseil · organisme de formation certifié Qualiopi au titre des actions de formation · déclaration d'activité n° 11757776475. Parcours de démonstration, version du 21 décembre 2026. Les mises en situation sont des cas types inspirés de modes opératoires réels.</p>
+ <div class="pager"><button class="btn ghost" data-go="prev">← Précédent</button><span></span></div>
+</section>
+
+</main></div>
+<script>
+{
+const P=[
+ {id:"part",t:"Conseillers particuliers",s:"Conseillers clientèle, chargés d'accueil, agences et centres de relation client",h:7.5,
+  r:["En première ligne de la fraude au faux conseiller qui vise leurs clients","Appels de faux clients pour obtenir des informations ou modifier des coordonnées","Documents falsifiés à l'ouverture de compte ou en demande de crédit","Hameçonnage ciblé sur la messagerie et le poste en agence"],
+  m:["Fraude au faux conseiller : reconnaître, réagir, accompagner un client victime","Ingénierie sociale par téléphone et usurpation de numéro","Vérification d'identité et documents falsifiés","Données clients et secret bancaire"],
+  f:"Tronc commun en ligne (3 h) + module métier en ligne (1 h) + atelier d'une demi-journée, en agence ou en classe virtuelle",
+  a:"Jeu de rôle : une cliente appelle, bouleversée, après avoir validé trois opérations à la demande d'un « service fraude ». Accueillir, agir vite, sécuriser, orienter."},
+ {id:"pro",t:"Conseillers professionnels",s:"Chargés d'affaires professionnels, entreprises et gestion privée",h:7.5,
+  r:["Clients TPE et PME visés par la fraude au président et au changement de RIB","Demandes urgentes : hausse de plafond, virement international, nouveau bénéficiaire","Voix clonée d'un dirigeant client","Messagerie compromise d'un client ou d'un expert-comptable"],
+  m:["Fraude au président et faux fournisseur vues depuis la banque","Demandes inhabituelles : signaux d'alerte et circuit de vérification","Deepfakes vocaux et vidéo","Sensibiliser ses clients professionnels : messages clés"],
+  f:"Tronc commun en ligne (3 h) + module métier en ligne (1 h) + atelier d'une demi-journée",
+  a:"Le dirigeant d'une PME cliente appelle pour un virement urgent vers l'étranger. C'est sa voix. Démonstration de clonage vocal, puis exercice de contre-appel."},
+ {id:"gest",t:"Gestionnaires",s:"Back-office, middle-office, traitement des opérations, successions, crédits",h:7,
+  r:["Demandes de changement de RIB : clients, notaires, fournisseurs","Justificatifs falsifiés, de plus en plus soignés grâce à l'IA","Pièces jointes et QR codes piégés dans un flux de dossiers important","Pression des délais de traitement"],
+  m:["Détecter un document falsifié","Double validation et séparation des tâches","Pièces jointes, macros et QR codes","Signaler un doute sans bloquer le flux"],
+  f:"Tronc commun en ligne (3 h) + module métier en ligne (1 h) + atelier de 3 h",
+  a:"Atelier de tri : vrais et faux justificatifs, vraies et fausses demandes de changement de coordonnées bancaires, à traiter en temps limité."},
+ {id:"siege",t:"Siège et fonctions support",s:"Ressources humaines, achats, finance, communication, juridique, marketing",h:7,
+  r:["Faux fournisseurs et substitution d'IBAN en période de clôture","Détournement de salaire par usurpation d'un collaborateur","Faux candidats en entretien à distance","Comptes de réseaux sociaux et données des salariés"],
+  m:["Faux fournisseur et changement de RIB","Recrutement à distance et faux candidats","Données RH et RGPD","IA générative : usages autorisés et risques"],
+  f:"Tronc commun en ligne (3 h) + module métier en ligne (1 h) + atelier de 3 h par fonction",
+  a:"En pleine clôture, le prestataire informatique annonce un changement de banque, facture authentique à l'appui. Qui vérifie, comment, en combien de temps ?"},
+ {id:"codir",t:"CODIR et Directoire",s:"Membres du Directoire et du comité de direction",h:10,
+  r:["Cibles privilégiées de l'usurpation : voix et image publiques","Fraude au président menée en leur nom auprès des équipes","Responsabilité de l'organe de direction au titre de DORA","Décisions de crise : rançongiciel, fuite de données, communication"],
+  m:["Risque numérique et responsabilités DORA","Usurpation des dirigeants et deepfakes","Décider en crise : continuité, notifications, communication","Piloter la sensibilisation : indicateurs utiles"],
+  f:"Tronc commun en ligne (3 h) + séance dirigeants (3 h) + exercice de crise sur table (4 h)",
+  a:"Lundi, 7 h 45 : des agences ne peuvent pas ouvrir, une rançon est demandée, la presse appelle. Exercice de crise en temps réel, rôles attribués."},
+ {id:"cos",t:"Membres du COS",s:"Conseil d'orientation et de surveillance",h:2,
+  r:["Supervision du risque numérique attendue de l'organe de direction dans sa fonction de surveillance","Usurpation de l'identité des administrateurs","Informations sensibles reçues hors des circuits sécurisés"],
+  m:["Le risque cyber en deux heures","Ce que DORA attend de la gouvernance","Les questions à poser au Directoire","Lire un tableau de bord de sensibilisation"],
+  f:"Séance de 2 h en présentiel, avant ou après un conseil ; tronc commun en ligne en option",
+  a:"Les dix questions à poser au Directoire sur la résilience numérique de la Caisse, et ce que doivent contenir les réponses."}
+];
+const C=[
+ {p:"Conseiller particuliers",t:"La cliente qui a « annulé » trois opérations",c:"Mme L., cliente depuis quinze ans, appelle l'agence en larmes : « Votre service fraude m'a appelée ce matin. Le numéro affiché était celui de l'agence. Pour annuler des paiements suspects, j'ai validé trois opérations sur mon application. »",
+  o:["Je la rassure : si le numéro était celui de l'agence, l'appel venait bien de nous.","Je lui explique qu'elle est responsable puisqu'elle a validé elle-même les opérations.","J'applique immédiatement la procédure fraude, je l'aide à sécuriser ses accès, je lui explique l'usurpation de numéro et je l'oriente vers le dépôt de plainte.","Je lui conseille de rappeler le numéro qui l'a contactée pour obtenir des explications."],a:2,
+  e:"C'est la fraude au faux conseiller, la plus fréquente des fraudes par manipulation. Le numéro affiché peut être usurpé, et la banque ne demande jamais de valider une opération pour en annuler une autre. Chaque minute compte : procédure, sécurisation des accès, explication sans jugement, plainte. Rappeler le numéro reçu remettrait la cliente en contact avec le fraudeur."},
+ {p:"Conseiller professionnels",t:"L'acompte urgent du dirigeant client",c:"Le dirigeant d'une PME cliente vous appelle depuis son portable. C'est sa voix. Il doit verser ce soir un acompte de 180 000 € à un nouveau fournisseur en Asie et vous demande de relever son plafond et d'accélérer l'enregistrement du bénéficiaire. Il part en réunion et ne sera plus joignable.",
+  o:["Je relève le plafond : je connais sa voix depuis des années.","Je ne traite pas sur la foi de cet appel : je le rappelle au numéro connu du dossier, je vérifie la demande avec lui et je lui signale les signaux d'une fraude au président ou au faux fournisseur.","Je lui demande de confirmer par e-mail, puis je traite.","Je relève le plafond de moitié pour limiter le risque."],a:1,
+  e:"Une voix se clone avec quelques secondes d'enregistrement, et un e-mail de confirmation peut venir d'une messagerie piratée. Nouveau fournisseur, montant élevé, étranger, urgence et injoignabilité : tous les signaux sont réunis. Le contre-appel protège le client, et c'est aussi un moment de conseil."},
+ {p:"Gestionnaires",t:"Le nouveau RIB du notaire",c:"Dans un dossier de succession, un e-mail de l'étude notariale arrive dans le fil habituel. Il transmet un nouveau RIB pour le versement des fonds, avec un courrier à en-tête de l'étude et la signature habituelle du clerc.",
+  o:["Je traite : le message est dans le bon fil, avec la bonne signature.","Je réponds à l'e-mail pour demander confirmation du changement.","Je demande un RIB portant le tampon de la banque de l'étude.","J'appelle l'étude à un numéro trouvé par moi-même, avant de traiter, puis j'applique la double validation."],a:3,
+  e:"La messagerie d'une étude, d'un fournisseur ou d'un client peut être piratée : le bon fil et la bonne signature ne prouvent rien. Répondre à l'e-mail revient à interroger l'attaquant, et un RIB tamponné se falsifie facilement. Seul le contre-appel à un numéro obtenu indépendamment, suivi d'une double validation, protège les fonds."},
+ {p:"Siège et fonctions support",t:"Le collaborateur qui change de banque",c:"Le service paie reçoit un e-mail d'un collaborateur d'agence, envoyé depuis une adresse personnelle : « J'ai changé de banque, merci de verser mon salaire sur ce nouveau RIB dès ce mois-ci. Je suis en formation toute la semaine, pas joignable. »",
+  o:["Je contacte le collaborateur par un canal interne connu, téléphone professionnel ou en personne, avant toute modification.","Je modifie : c'est son nom et son prénom.","Je lui réponds pour lui demander un justificatif bancaire.","Je modifie, et je vérifierai le mois prochain."],a:0,
+  e:"Le détournement de salaire est une variante de la fraude au changement de RIB. Adresse personnelle, urgence, injoignabilité : la demande doit être confirmée par le collaborateur lui-même, par un canal interne connu. Un justificatif envoyé en réponse viendrait du fraudeur."},
+ {p:"CODIR et Directoire",t:"Lundi, 7 h 45",c:"Le RSSI vous appelle : un rançongiciel chiffre des serveurs, plusieurs agences ne pourront pas ouvrir. Un message réclame une rançon et menace de publier des données clients. Un journaliste a déjà appelé le service communication.",
+  o:["Je fais payer la rançon pour que les agences ouvrent à l'heure.","J'attends d'en savoir plus avant de réunir qui que ce soit.","Je réponds moi-même au journaliste pour rassurer : aucune donnée n'est touchée.","J'active la cellule de crise et le plan de continuité, je fais isoler les systèmes, je lance les notifications prévues avec le groupe et les fonctions concernées, et je désigne un porte-parole unique."],a:3,
+  e:"Payer ne garantit ni la restitution ni la non-publication des données, et finance l'attaque. Attendre fait perdre des heures décisives ; rassurer sans savoir expose la Caisse. Les premières décisions se préparent avant la crise : c'est l'objet de l'exercice sur table proposé à la direction."}
+];
+const Q=[
+ ["Selon l'Observatoire de la sécurité des moyens de paiement, quelle est la forme la plus fréquente de fraude par manipulation en 2025 ?",["Le vol de carte bancaire","La fraude au faux conseiller bancaire","La fraude au chèque","Le piratage des distributeurs"],1,"Les fraudes par manipulation atteignent 516 M€ en 2025, et le faux conseiller bancaire en est la forme la plus fréquente."],
+ ["Un appel affiche le numéro de l'agence. Qu'est-ce que cela prouve ?",["Que l'appel vient de la banque","Que l'appel vient d'un collaborateur","Rien : le numéro affiché peut être usurpé","Que l'appel est enregistré"],2,"L'usurpation de numéro est au cœur de la fraude au faux conseiller."],
+ ["Pour vérifier une demande inhabituelle reçue par téléphone, vous :",["rappelez le numéro qui vient d'appeler ;","demandez une confirmation par e-mail ;","rappelez à un numéro connu avant la demande, obtenu par vous-même ;","posez des questions sur le dossier."],2,"On ne vérifie jamais dans le canal de la demande, qui peut être contrôlé par le fraudeur."],
+ ["Un notaire, un fournisseur ou un salarié annonce un changement de RIB dans le fil habituel. Que faire ?",["Mettre à jour : c'est le bon fil","Demander un RIB tamponné","Faire un contre-appel à un numéro connu, puis appliquer la double validation","Répondre pour demander confirmation"],2,"Une messagerie piratée envoie de vrais documents dans le bon fil ; seule la vérification par un autre canal protège."],
+ ["Que prévoit le règlement DORA pour le personnel des entités financières ?",["Une formation facultative pour les informaticiens","Des modules obligatoires de sensibilisation pour tous les employés et pour la direction","Une certification individuelle en cybersécurité","Rien de spécifique"],1,"Article 13 §6 pour tout le personnel ; article 5 §4 pour la formation régulière de l'organe de direction."],
+ ["Une voix familière au téléphone ou un visage connu en visioconférence :",["prouvent l'identité de l'interlocuteur ;","ne prouvent plus l'identité : voix et vidéo peuvent être générées ;","suffisent si l'appel dure plus de cinq minutes ;","suffisent si l'interlocuteur connaît le dossier."],1,"Dans l'affaire Arup (2024), tous les participants à la visio étaient des deepfakes."],
+ ["Un e-mail vous demande de scanner un QR code pour « réactiver » votre authentification. Vous :",["scannez, c'est une mesure de sécurité ;","le transférez aux collègues pour savoir s'ils l'ont reçu ;","ne scannez pas et le signalez avec le bouton prévu ;","scannez sans saisir votre mot de passe."],2,"Le QR code mène à une fausse page et échappe souvent aux filtres de messagerie ; le transférer propage le piège."],
+ ["Face à une attaque par rançongiciel, la première décision de la direction est de :",["payer pour rétablir le service au plus vite ;","activer la cellule de crise et le plan de continuité, isoler, notifier et désigner un porte-parole ;","attendre le rapport complet des équipes techniques ;","rassurer la presse sans attendre."],1,"Payer ne garantit rien ; les premières heures se jouent sur des décisions préparées à l'avance."]
+];
+const KEY="avens-cecaz-decouverte-v1";
+const secs=[...document.querySelectorAll("section.ch")];
+let S={cur:secs[0].id,done:[],cases:{},quiz:{},sent:false,p:0};
+try{const r=localStorage.getItem(KEY);if(r)Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const toc=document.getElementById("toc"),pbar=document.getElementById("pbar");
+const L="ABCD";
+function drawToc(){
+ toc.innerHTML=secs.map(s=>{const d=S.done.includes(s.id);return `<li class="${d?"done":""}"><button data-id="${s.id}" aria-current="${s.id===S.cur}"><span class="ck">${d?"✓":""}</span><span>${s.dataset.t}<span class="dur">${s.dataset.d}</span></span></button></li>`}).join("");
+ pbar.style.width=Math.round(S.done.length/secs.length*100)+"%";
+}
+function show(id,top){
+ if(!secs.some(s=>s.id===id))id=secs[0].id;
+ S.cur=id;secs.forEach(s=>s.classList.toggle("on",s.id===id));drawToc();save();
+ if(top)window.scrollTo(0,0);
+}
+function step(d){
+ const i=secs.findIndex(s=>s.id===S.cur);
+ if(d>0&&!S.done.includes(S.cur))S.done.push(S.cur);
+ const n=secs[i+d];if(n)show(n.id,true);else{drawToc();save()}
+}
+document.addEventListener("click",e=>{
+ const g=e.target.closest("[data-go]");if(g){step(g.dataset.go==="next"?1:-1);return}
+ const t=e.target.closest("#toc button");if(t)show(t.dataset.id,true);
+});
+const ptabs=document.getElementById("ptabs"),ppanel=document.getElementById("ppanel");
+ptabs.innerHTML=P.map((p,i)=>`<button role="tab" id="pt-${p.id}" aria-controls="ppanel" data-p="${i}">${p.t}</button>`).join("");
+function drawP(i){
+ const p=P[i];S.p=i;
+ ptabs.querySelectorAll("button").forEach((b,j)=>{b.setAttribute("aria-selected",j===i);b.tabIndex=j===i?0:-1});
+ ppanel.setAttribute("aria-labelledby","pt-"+p.id);
+ const li=a=>a.map(x=>`<li>${x}</li>`).join("");
+ ppanel.innerHTML=`<h3>${p.t}</h3><p class="sub">${p.s}</p><div class="pgrid"><div><h4>Ce qui les vise</h4><ul class="tick">${li(p.r)}</ul></div><div><h4>Ce qu'ils apprennent</h4><ul class="tick">${li(p.m)}</ul></div></div><dl class="kv"><dt>Format</dt><dd>${p.f}</dd><dt>Atelier phare</dt><dd>${p.a}</dd></dl>`;
+}
+ptabs.addEventListener("click",e=>{const b=e.target.closest("button[data-p]");if(b){drawP(+b.dataset.p);save()}});
+ptabs.addEventListener("keydown",e=>{
+ if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;
+ const n=(S.p+(e.key==="ArrowRight"?1:-1)+P.length)%P.length;drawP(n);save();ptabs.querySelectorAll("button")[n].focus();
+});
+const fh=h=>{const H=Math.floor(h),m=Math.round((h-H)*60);return H+" h"+(m?" "+String(m).padStart(2,"0"):"")};
+document.getElementById("vol").innerHTML=P.map(p=>`<div class="step"><span>${p.t}</span><div class="bar"><span style="width:${p.h*10}%"></span></div><b>${fh(p.h)}</b></div>`).join("");
+const ce=document.getElementById("cases");
+function drawC(){
+ ce.innerHTML=C.map((c,i)=>{
+  const ch=S.cases[i],dn=ch!==undefined;
+  return `<div class="q"><span class="tag">${c.p}</span><h3>${i+1}. ${c.t}</h3><div class="ctx">${c.c}</div><div class="opts">${c.o.map((o,j)=>`<button data-c="${i}" data-o="${j}" ${dn?"disabled":""} class="${dn?(j===c.a?"good":(j===ch?"bad":"")):""}"><span class="l">${L[j]}</span><span>${o}</span></button>`).join("")}</div>${dn?`<div class="fbk ${ch===c.a?"good":"bad"}"><b>${ch===c.a?"Bonne réaction.":"Ce n'est pas la meilleure réaction."}</b>${c.e}</div>`:""}</div>`;
+ }).join("")+`<p><button class="btn ghost" id="creset">Recommencer les mises en situation</button></p>`;
+}
+ce.addEventListener("click",e=>{
+ const b=e.target.closest("button[data-c]");
+ if(b&&!b.disabled){S.cases[b.dataset.c]=+b.dataset.o;save();drawC();return}
+ if(e.target.closest("#creset")){S.cases={};save();drawC()}
+});
+const qz=document.getElementById("qz"),qok=document.getElementById("qok"),qres=document.getElementById("qres");
+function drawQ(){
+ qz.innerHTML=Q.map((q,i)=>{
+  const ch=S.quiz[i];
+  return `<div class="q"><h3>${i+1}. ${q[0]}</h3><div class="opts">${q[1].map((o,j)=>{let cl="";if(S.sent){if(j===q[2])cl="good";else if(j===ch)cl="bad"}return `<button data-q="${i}" data-o="${j}" aria-pressed="${ch===j}" class="${cl}" ${S.sent?"disabled":""}><span class="l">${L[j]}</span><span>${o}</span></button>`}).join("")}</div>${S.sent?`<div class="fbk ${ch===q[2]?"good":"bad"}"><b>${ch===q[2]?"Exact.":"Réponse attendue : "+q[1][q[2]]}</b>${q[3]}</div>`:""}</div>`;
+ }).join("");
+ const n=Object.keys(S.quiz).length;
+ qok.disabled=S.sent||n<Q.length;
+ qok.textContent=S.sent?"Réponses validées":"Valider mes réponses ("+n+"/"+Q.length+")";
+ if(S.sent){
+  const sc=Q.filter((q,i)=>S.quiz[i]===q[2]).length,ok=sc>=7;
+  qres.innerHTML=`<div class="score"><div class="num">${sc}/${Q.length}</div><div><h3>${ok?"Parcours découverte validé":"Pas encore validé"}</h3><p>${ok?"Vous avez acquis les réflexes essentiels. Dernière étape : découvrez le dispositif complet proposé à la Caisse.":"Il faut 7 bonnes réponses sur 8. Relisez les explications ci-dessous, puis recommencez."}</p><p style="margin-top:14px"><button class="btn gold" id="qagain">Recommencer le quiz</button></p></div></div>`;
+ }else qres.innerHTML="";
+}
+qz.addEventListener("click",e=>{
+ const b=e.target.closest("button[data-q]");
+ if(!b||S.sent)return;S.quiz[b.dataset.q]=+b.dataset.o;save();drawQ();
+});
+qok.addEventListener("click",()=>{
+ if(Object.keys(S.quiz).length<Q.length)return;
+ S.sent=true;if(!S.done.includes("quiz"))S.done.push("quiz");save();drawQ();drawToc();qres.scrollIntoView({block:"start"});
+});
+qres.addEventListener("click",e=>{if(e.target.closest("#qagain")){S.quiz={};S.sent=false;save();drawQ();window.scrollTo(0,0)}});
+drawC();drawQ();drawP(S.p>=0&&S.p<P.length?S.p:0);show(S.cur,false);
+}
+</script>
+</body>
+</html>
