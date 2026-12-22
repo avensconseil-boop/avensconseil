@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IA et cybersécurité · Parcours découverte</title>
+<meta name="description" content="Parcours découverte Avens Conseil : utiliser l'IA sans exposer la banque. Sensibilisation aux risques de l'IA et à sa gouvernance, adaptée à chaque métier de la banque de détail.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f8f7f4,#12152a);--paper:light-dark(#ffffff,#1b1f38);--tint:light-dark(#eeece6,#242944);
+--ink:light-dark(#1d2033,#ecebe6);--mute:light-dark(#5d6174,#a9abbb);--line:light-dark(#dedbd2,#2f3452);
+--navy:#1d2033;--gold:#b8963e;--goldt:light-dark(#8a6d22,#d4b465);--ok:light-dark(#1f6e4a,#6fd0a2);--ko:light-dark(#a3302a,#f08a80);
+--okbg:light-dark(#e6f2ec,#173a2c);--kobg:light-dark(#f8e7e5,#3d1f22);--vert:#2e8b57;--orange:#d98a00;--rouge:#c0392b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Lato,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.08;margin:0 0 .4em;font-variant-numeric:lining-nums}
+h1{font-size:clamp(36px,5vw,52px)}h2{font-size:clamp(30px,3.6vw,42px)}h3{font-size:24px}
+p{margin:0 0 1em;max-width:68ch}
+a{color:var(--goldt)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;display:flex;align-items:center;gap:18px;padding:10px max(3vw,16px)}
+.wm{height:44px;width:auto;flex:none;display:block}
+.mt{flex:1;font-size:14px;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pb{height:4px;background:#2c3150}.pb i{display:block;height:100%;width:0;background:var(--gold);transition:width .4s}
+.wrap{display:grid;grid-template-columns:270px minmax(0,1fr);max-width:1320px;margin:0 auto}
+nav{position:sticky;top:64px;align-self:start;padding:28px 18px 28px max(2vw,16px);max-height:calc(100vh - 64px);overflow:auto}
+nav p{font-size:13px;color:var(--mute);margin:0 0 10px}
+nav ol{list-style:none;margin:0;padding:0}
+nav button{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:none;border:0;color:var(--ink);padding:9px 10px;border-radius:8px;font-size:15px;line-height:1.35;min-height:44px}
+nav button:hover{background:var(--tint)}
+nav button[aria-current=true]{background:var(--paper);box-shadow:0 1px 3px #0002;font-weight:700}
+nav .ck{flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:12px;color:#fff;margin-top:1px}
+nav .done .ck{background:var(--gold);border-color:var(--gold)}
+nav .dur{display:block;font-size:12.5px;color:var(--mute);font-weight:400}
+main{padding:28px max(4vw,16px) 60px;min-height:80vh}
+section.ch{display:none;max-width:920px}
+section.ch.on{display:block;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.kick{color:var(--goldt);font-weight:700;font-size:14px;margin-bottom:6px}
+.lead{font-size:19px;color:var(--mute);max-width:62ch}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:40px;padding-top:22px;border-top:1px solid var(--line);flex-wrap:wrap}
+.btn{border:0;border-radius:999px;padding:12px 24px;min-height:46px;font-weight:700;background:var(--navy);color:#fff}
+.btn.gold{background:var(--gold);color:#1d2033}
+:root[data-theme=dark] .btn{background:var(--gold);color:#1d2033}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .btn{background:var(--gold);color:#1d2033}}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:default}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin:18px 0 26px}
+.cards.c4{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+.card{background:var(--paper);border-radius:12px;padding:18px 20px;box-shadow:0 1px 3px #0000000f,0 4px 14px #0000000a}
+.card h3{font-size:22px;margin-bottom:.3em}
+.card p{margin:0;font-size:15.5px;color:var(--mute)}
+.num{font-family:"Cormorant Garamond",Georgia,serif;font-size:44px;font-weight:700;line-height:1;color:var(--goldt);font-variant-numeric:lining-nums;margin-bottom:8px}
+.src{font-size:13px;color:var(--mute);margin-top:6px}
+.note{background:var(--tint);border-radius:12px;padding:18px 22px;margin:22px 0}
+.note strong{color:var(--goldt)}
+ul.tick{padding:0;list-style:none;margin:0 0 1em}
+ul.tick li{padding-left:30px;position:relative;margin-bottom:8px;max-width:68ch}
+ul.tick li::before{content:"";position:absolute;left:4px;top:.55em;width:12px;height:12px;border-radius:50%;border:3px solid var(--gold)}
+.steps{display:grid;gap:8px;margin:14px 0 26px}
+.step{display:grid;grid-template-columns:150px minmax(0,1fr) 70px;gap:14px;align-items:center;font-size:15px}
+.step b{font-family:"Cormorant Garamond",Georgia,serif;font-size:22px;color:var(--goldt);text-align:right;font-variant-numeric:lining-nums}
+.bar{background:var(--tint);border-radius:8px;overflow:hidden;height:34px}
+.bar span{display:flex;align-items:center;height:100%;background:var(--navy);color:#fff;padding:0 12px;font-size:14px;border-radius:8px;white-space:nowrap;overflow:hidden}
+:root[data-theme=dark] .bar span{background:#3a4070}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .bar span{background:#3a4070}}
+.big{background:var(--navy);color:#fff;border-radius:14px;padding:26px 30px;margin:24px 0;font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(24px,3vw,32px);line-height:1.2}
+.big span{color:var(--gold)}
+.foot{font-size:13px;color:var(--mute);margin-top:30px}
+@media(max-width:900px){
+ .wrap{grid-template-columns:minmax(0,1fr)}
+ nav{position:static;max-height:none;padding:12px 16px 0}
+ nav p{display:none}
+ nav ol{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px}
+ nav li{flex:none}
+ nav button{width:auto;white-space:nowrap;background:var(--tint)}
+ nav .dur{display:none}
+ .mt{display:none}
+}
+@media(max-width:560px){.step{grid-template-columns:minmax(0,1fr) 60px}.step .bar{grid-column:1/-1;grid-row:2}}
+</style>
+<header class="top">
+ <img class="wm" src="logo-avens-clair.webp" alt="Avens Conseil" width="95" height="44">
+ <div class="mt">IA et cybersécurité · Parcours découverte · Édition banque de détail</div>
+</header>
+<div class="pb" aria-hidden="true"><i id="pbar"></i></div>
+<div class="wrap">
+<nav aria-label="Sommaire du parcours"><p>Sommaire · environ 45 min</p><ol id="toc"></ol></nav>
+<main id="main">
+
+<style>
+.hero{background:var(--navy);color:#fff;border-radius:14px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);overflow:hidden;margin-bottom:30px}
+.hero .tx{padding:clamp(24px,4vw,44px)}
+.hero h1{color:#fff}
+.hero .lead{color:#c9cad6}
+.hero .kick{color:var(--gold)}
+.hero svg{width:100%;height:100%;min-height:260px;display:block}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}.hero svg{min-height:220px;max-height:260px}}
+</style>
+<section class="ch" id="accueil" data-t="Accueil" data-d="2 min">
+ <div class="hero"><div class="tx">
+  <div class="kick">Parcours découverte · Préparé pour la Caisse d'Epargne Côte d'Azur</div>
+  <h1>Utiliser l'IA sans exposer la banque</h1>
+  <p class="lead">L'IA générative fait gagner du temps à chaque métier. Mal utilisée, elle fait sortir des données clients, invente des chiffres et échappe à tout contrôle. Découvrez en 45 minutes comment nous formons chaque population à l'utiliser en sécurité, et la direction à la gouverner.</p>
+  <button class="btn gold" data-go="next">Commencer le parcours</button>
+ </div>
+ <svg viewBox="0 0 400 300" role="img" aria-label="Une caisse régionale au centre, entourée de ses populations, et les quatre risques de l'IA qui les visent : données copiées, IA non autorisée, réponse inventée, voix clonée">
+  <defs><radialGradient id="gl" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#b8963e" stop-opacity=".35"/><stop offset="1" stop-color="#b8963e" stop-opacity="0"/></radialGradient></defs>
+  <rect width="400" height="300" fill="#181b2e"/><circle cx="200" cy="150" r="140" fill="url(#gl)"/>
+  <g fill="none" stroke="#b8963e" stroke-opacity=".35"><circle cx="200" cy="150" r="56"/><circle cx="200" cy="150" r="96" stroke-dasharray="3 6"/></g>
+  <g stroke="#8d93b8" stroke-width="1.4"><line x1="200" y1="150" x2="200" y2="58"/><line x1="200" y1="150" x2="292" y2="120"/><line x1="200" y1="150" x2="258" y2="228"/><line x1="200" y1="150" x2="142" y2="228"/><line x1="200" y1="150" x2="108" y2="120"/></g>
+  <g fill="#2a2f50" stroke="#8d93b8"><circle cx="200" cy="58" r="19"/><circle cx="292" cy="120" r="19"/><circle cx="258" cy="228" r="19"/><circle cx="142" cy="228" r="19"/><circle cx="108" cy="120" r="19"/></g>
+  <g fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+   <g transform="translate(191 49) scale(.75)"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/><path d="M9 14l3 3 3-3"/></g>
+   <g transform="translate(283 111) scale(.75)"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2"/></g>
+   <g transform="translate(249 219) scale(.75)"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/></g>
+   <g transform="translate(133 219) scale(.75)"><path d="M4 21V7l8-4 8 4v14"/><path d="M9 21v-6h6v6"/></g>
+   <g transform="translate(99 111) scale(.75)"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></g>
+  </g>
+  <g font-family="Lato,Arial" font-size="10.5" fill="#d9dae3" text-anchor="middle"><text x="200" y="92">Direction</text><text x="300" y="154">Conseillers pro</text><text x="258" y="262">Gestionnaires</text><text x="142" y="262">Siège</text><text x="100" y="154">Conseillers</text></g>
+  <circle cx="200" cy="150" r="32" fill="#1d2033" stroke="#b8963e" stroke-width="2"/>
+  <g transform="translate(182 132) scale(1.5)" fill="none" stroke="#b8963e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M10 10h4v4h-4z"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></g>
+  <g fill="#e2725b" font-family="Lato,Arial" font-size="10.5"><text x="14" y="24">Données copiées</text><text x="386" y="24" text-anchor="end">IA non autorisée</text><text x="14" y="292">Réponse inventée</text><text x="386" y="292" text-anchor="end">Voix clonée</text></g>
+  <g stroke="#e2725b" stroke-width="2" stroke-dasharray="4 4" fill="none"><path d="M44 32l40 52"/><path d="M356 32l-40 52"/><path d="M44 278l60-30"/><path d="M356 278l-60-30"/></g>
+ </svg></div>
+ <h2>À l'issue du parcours, vous saurez</h2>
+ <div class="cards c4"><div class="card"><h3>Utiliser</h3><p>l'IA pour gagner du temps, avec les outils autorisés et pour les bons usages.</p></div><div class="card"><h3>Protéger</h3><p>les données clients, RH et confidentielles : ce qu'on ne confie jamais à une IA.</p></div><div class="card"><h3>Vérifier</h3><p>ce que produit l'IA avant de l'envoyer, de le signer ou de décider.</p></div><div class="card"><h3>Gouverner</h3><p>les usages de l'IA : règles, rôles, contrôle et réaction en cas d'incident.</p></div></div>
+ <h2>Déroulé du parcours</h2>
+ <div class="steps">
+  <div class="step"><span>Comprendre</span><div class="bar"><span style="width:40%">Risques, données, IA fantôme</span></div><b>19 min</b></div>
+  <div class="step"><span>Pratiquer</span><div class="bar"><span style="width:25%">Mises en situation</span></div><b>10 min</b></div>
+  <div class="step"><span>Découvrir</span><div class="bar"><span style="width:15%">Un parcours par métier</span></div><b>6 min</b></div>
+  <div class="step"><span>Valider</span><div class="bar"><span style="width:22%">Fiche, quiz, dispositif</span></div><b>11 min</b></div>
+ </div>
+ <p>Ce parcours est un extrait de démonstration : dans le dispositif définitif, les règles et les exemples sont construits à partir de la politique d'usage de l'IA et des outils autorisés par la Caisse. Votre progression est enregistrée dans ce navigateur. Le quiz est validé à partir de <strong>80 %</strong> de bonnes réponses.</p>
+ <div class="pager"><span></span><button class="btn" data-go="next">Chapitre 1 →</button></div>
+</section>
+
+<section class="ch" id="c1" data-t="1. L'IA dans la banque" data-d="5 min">
+ <div class="kick">Chapitre 1</div>
+ <h2>L'IA est déjà au travail : le risque vient surtout de la façon dont on l'utilise</h2>
+ <p class="lead">Rédiger, résumer, traduire, analyser : chacun a désormais une IA à portée de main, au bureau ou sur son téléphone. La question n'est plus de savoir si les équipes l'utilisent, mais comment, avec quelles données et sous quel contrôle.</p>
+ <h3>Cinq risques à connaître</h3>
+ <div class="cards">
+  <div class="card"><h3>La fuite de données</h3><p>Un relevé, un bilan ou un dossier RH copié dans une IA grand public sort de la banque, sans retour possible.</p></div>
+  <div class="card"><h3>L'IA fantôme</h3><p>Appli personnelle, extension de navigateur, transcripteur de réunion : des outils que personne n'a validés.</p></div>
+  <div class="card"><h3>L'erreur inventée</h3><p>L'IA produit avec aplomb des chiffres, des noms ou des références qui n'existent pas.</p></div>
+  <div class="card"><h3>La décision non maîtrisée</h3><p>Un tri ou une recommandation automatique validés sans vrai contrôle humain, parfois avec des biais.</p></div>
+  <div class="card"><h3>La fraude dopée à l'IA</h3><p>Voix clonées, vidéos truquées, faux documents et hameçonnage sans la moindre faute.</p></div>
+ </div>
+ <h3>Ce que la réglementation attend déjà</h3>
+ <div class="cards">
+  <div class="card"><div class="num">2 févr. 2025</div><p>Maîtrise de l'IA : les entreprises qui utilisent l'IA prennent des mesures pour que leur personnel et leurs prestataires la maîtrisent.</p><div class="src">Règlement européen sur l'IA, art. 4, rédaction issue du règlement (UE) 2026/1744</div></div>
+  <div class="card"><div class="num">2 août 2026</div><p>Transparence : certains contenus générés ou manipulés par l'IA doivent être signalés comme tels.</p><div class="src">Règlement européen sur l'IA, art. 50</div></div>
+  <div class="card"><div class="num">2 déc. 2027</div><p>IA à haut risque, dont l'évaluation de la solvabilité et le tri de candidatures : le contrôle humain devra être confié à des personnes formées.</p><div class="src">Règlement européen sur l'IA, annexe III et art. 26, calendrier modifié en 2026</div></div>
+ </div>
+ <div class="note"><strong>Et DORA.</strong> Depuis janvier 2025, les banques intègrent des modules obligatoires de sensibilisation à la sécurité numérique pour tout le personnel et la direction. Les outils d'IA fournis par des prestataires entrent aussi dans le périmètre des tiers informatiques à maîtriser.</div>
+ <div class="big">La règle d'or : <span>l'IA propose, le collaborateur vérifie et décide.</span></div>
+ <div class="pager"><button class="btn ghost" data-go="prev">← Précédent</button><button class="btn" data-go="next">Chapitre 2 →</button></div>
+</section>
+
+<style>
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin:18px 0 26px}
+.legend .card h3{display:flex;align-items:center;gap:10px}
+.dot{width:16px;height:16px;border-radius:50%;flex:none;display:inline-block}
+.dot.v{background:var(--vert)}.dot.o{background:var(--orange)}.dot.r{background:var(--rouge)}
+.fx .item{background:var(--paper);border-radius:12px;padding:16px 18px;margin-bottom:12px;box-shadow:0 1px 3px #0000000f}
+.fx .item p{margin:0;font-weight:700}
+.fx .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.fx button{border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:9px 16px;min-height:44px;font-weight:700;display:flex;gap:8px;align-items:center}
+.fx button:hover:not(:disabled){border-color:var(--gold)}
+.fx button:disabled{cursor:default}
+.fx button.good{border-color:var(--ok);background:var(--okbg)}
+.fx button.bad{border-color:var(--ko);background:var(--kobg)}
+.fbk{margin-top:12px;padding:12px 16px;border-radius:10px;font-size:15.5px}
+.fbk.good{background:var(--okbg)}.fbk.bad{background:var(--kobg)}
+.fbk b{display:block}
+.fxs{font-weight:700;color:var(--goldt);margin:6px 0 16px}
+</style>
+<section class="ch" id="c2" data-t="2. Feu vert, orange, rouge" data-d="8 min">
+ <div class="kick">Chapitre 2 · Les données</div>
+ <h2>Ce qu'on peut confier à une IA, et ce qu'on ne lui confie jamais</h2>
+ <p class="lead">Avant de coller un texte ou un document dans une IA, une seule question : quelles données contient-il, et l'outil est-il autorisé pour ces données ? Voici une grille type, adaptée dans le dispositif définitif à la politique de la Caisse.</p>
+ <div class="legend">
+  <div class="card"><h3><i class="dot v"></i>Feu vert</h3><p>Aucune donnée personnelle ni interne : contenu public, modèle générique, explication d'une notion. Possible avec l'outil d'IA autorisé.</p></div>
+  <div class="card"><h3><i class="dot o"></i>Feu orange</h3><p>Informations internes non sensibles ou chiffres agrégés et anonymes : uniquement dans l'outil validé par la Caisse, jamais dans une IA grand public.</p></div>
+  <div class="card"><h3><i class="dot r"></i>Feu rouge</h3><p>Données clients identifiables, secret bancaire, données RH, documents confidentiels, codes et accès : jamais dans une IA grand public, et seulement dans un outil expressément validé pour cet usage.</p></div>
+ </div>
+ <h3>À vous de classer ces huit demandes</h3>
+ <div class="fxs" id="fxs"></div>
+ <div class="fx" id="fx"></div>
+ <div class="note"><strong>Retirer le nom ne suffit pas.</strong> Un IBAN, des montants, une adresse, un secteur d'activité ou une ville suffisent souvent à retrouver de qui il s'agit. Une donnée « anonymisée » à la main reste presque toujours une donnée personnelle.</div>
+ <div class="pager"><button class="btn ghost" data-go="prev">← Précédent</button><button class="btn" data-go="next">Chapitre 3 →</button></div>
+</section>
+
+<style>
+ol.flow{list-style:none;counter-reset:fl;padding:0;margin:16px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+ol.flow li{counter-increment:fl;background:var(--paper);border-radius:12px;padding:16px 18px;box-shadow:0 1px 3px #0000000f}
+ol.flow li::before{content:counter(fl);display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:30px;font-weight:700;color:var(--goldt);line-height:1;margin-bottom:6px;font-variant-numeric:lining-nums}
+ol.flow b{display:block;margin-bottom:4px}ol.flow span{font-size:15px;color:var(--mute)}
+.kv{display:grid;grid-template-columns:220px minmax(0,1fr);gap:10px 18px;margin:10px 0 16px}
+.kv dt{font-weight:700;color:var(--goldt)}.kv dd{margin:0}
+@media(max-width:700px){.kv{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="ch" id="c3" data-t="3. IA fantôme, vérifier, signaler" data-d="6 min">
+ <div class="kick">Chapitre 3 · Les outils et les réflexes</div>
+ <h2>N'utiliser que les outils autorisés, vérifier ce qu'ils produisent, signaler sans attendre</h2>
+ <p class="lead">L'IA fantôme naît rarement d'une mauvaise intention : elle naît du besoin d'aller vite. La réponse tient en trois réflexes.</p>
+ <h3>Les formes courantes d'IA fantôme</h3>
+ <dl class="kv"><dt>Appli d'IA sur le téléphone personnel</dt><dd>Les données saisies sortent du système d'information et peuvent servir à entraîner le modèle.</dd><dt>Extension de navigateur</dt><dd>Pour « résumer vos e-mails », elle lit tout ce qui s'affiche à l'écran, y compris les dossiers clients.</dd><dt>Transcripteur de réunion</dt><dd>Il enregistre et envoie chez un tiers des échanges internes ou des rendez-vous clients.</dd><dt>Traducteur en ligne gratuit</dt><dd>Un courrier client traduit, c'est un courrier client transmis à un service extérieur.</dd><dt>Compte personnel sur un outil connu</dt><dd>Même un outil par ailleurs autorisé n'offre pas les mêmes garanties avec un compte personnel.</dd></dl>
+ <h3>Vérifier ce que produit l'IA, en quatre questions</h3>
+ <ol class="flow"><li><b>D'où vient ce chiffre ?</b><span>Chaque chiffre, nom, date ou référence se retrouve dans le document source, sinon il disparaît.</span></li><li><b>Est-ce cohérent ?</b><span>Le résultat a-t-il du sens au regard du dossier et de votre connaissance du client ?</span></li><li><b>Qu'a-t-elle oublié ?</b><span>Une synthèse peut omettre l'élément qui change tout : un impayé, une réserve, une clause.</span></li><li><b>Qui signe ?</b><span>Vous. Ce que vous envoyez ou validez engage votre responsabilité, pas celle de l'outil.</span></li></ol>
+ <h3>Signaler, toujours et vite</h3>
+ <ul class="tick"><li>Une donnée copiée par erreur dans un outil d'IA non autorisé : le signaler sans délai permet d'en limiter les conséquences.</li><li>Une erreur qui se répète dans un outil d'IA : elle peut toucher des centaines de dossiers.</li><li>Une réponse erronée donnée à un client par un assistant automatique.</li></ul>
+ <div class="note"><strong>Et les fraudes dopées à l'IA.</strong> Une voix, une vidéo ou un document parfaits ne prouvent plus rien. En 2024, un employé du groupe Arup a effectué 15 virements, pour environ 25 millions de dollars, après une visioconférence où tous les participants étaient des deepfakes. La parade ne change pas : un contre-appel à un numéro connu, avant toute action.</div>
+ <div class="pager"><button class="btn ghost" data-go="prev">← Précédent</button><button class="btn" data-go="next">Mises en situation →</button></div>
+</section>
+
+<style>
+.q{background:var(--paper);border-radius:12px;padding:20px 22px;margin-bottom:16px;box-shadow:0 1px 3px #0000000f}
+.q .tag{display:inline-block;background:var(--tint);color:var(--goldt);font-weight:700;font-size:13px;border-radius:999px;padding:4px 12px;margin-bottom:10px}
+.q .ctx{background:var(--tint);border-radius:10px;padding:14px 16px;margin:8px 0 14px;font-size:15.5px}
+.q h3{font-size:22px}
+.opts{display:grid;gap:8px}
+.opts button{border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;padding:11px 14px;min-height:46px;text-align:left;font-size:15.5px;display:flex;gap:12px;align-items:flex-start}
+.opts button .l{flex:none;width:26px;height:26px;border-radius:50%;background:var(--tint);display:grid;place-items:center;font-weight:700;font-size:13px}
+.opts button:hover:not(:disabled){border-color:var(--gold)}
+.opts button[aria-pressed=true]{border-color:var(--navy);background:var(--tint)}
+:root[data-theme=dark] .opts button[aria-pressed=true]{border-color:var(--gold)}
+.opts button.good{border-color:var(--ok);background:var(--okbg)}
+.opts button.bad{border-color:var(--ko);background:var(--kobg)}
+.opts button:disabled{cursor:default}
+</style>
+<section class="ch" id="pratique" data-t="4. Mises en situation par métier" data-d="10 min">
+ <div class="kick">Chapitre 4 · Mises en situation</div>
+ <h2>Six métiers, six situations où l'IA peut exposer la Caisse</h2>
+ <p class="lead">Chaque situation correspond à une population de la Caisse. Choisissez la meilleure réaction, puis lisez l'explication.</p>
+ <div id="cases"></div>
+ <div class="pager"><button class="btn ghost" data-go="prev">← Précédent</button><button class="btn" data-go="next">Un parcours par métier →</button></div>
+</section>
+
+<style>
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0 0}
+.tabs button{border:0;border-radius:10px 10px 0 0;padding:12px 16px;min-height:46px;background:var(--tint);color:var(--ink);font-weight:700;font-size:15px}
+.tabs button[aria-selected=true]{background:var(--paper);color:var(--goldt)}
+.panel{background:var(--paper);border-radius:0 12px 12px 12px;padding:22px 24px;box-shadow:0 1px 3px #0000000f}
+.panel .sub{color:var(--mute);margin-top:-6px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:8px 28px;margin:14px 0 4px}
+.pgrid h4{margin:0 0 10px;font-size:14px;color:var(--goldt)}
+.vol{display:grid;gap:8px;margin:14px 0 6px}
+.vol .step{grid-template-columns:220px minmax(0,1fr) 70px}
+@media(max-width:560px){.vol .step{grid-template-columns:minmax(0,1fr) 60px}}
+</style>
+<section class="ch" id="profils" data-t="5. Un parcours pour chaque métier" data-d="6 min">
+ <div class="kick">Chapitre 5 · Adaptation par population</div>
+ <h2>Un tronc commun pour tous, un module et un atelier propres à chaque métier</h2>
+ <p class="lead">Un conseiller qui prépare un rendez-vous, un gestionnaire qui valide des dossiers pré-remplis et un membre du Directoire qui arbitre un déploiement n'ont pas les mêmes risques. Choisissez une population pour voir comment le parcours s'adapte.</p>
+ <div class="tabs" role="tablist" id="ptabs" aria-label="Populations"></div>
+ <div class="panel" role="tabpanel" id="ppanel" tabindex="0"></div>
+ <h3 style="margin-top:30px">Volume de formation indicatif par population</h3>
+ <div class="vol" id="vol"></div>
+ <p class="src">Durées indicatives, ajustées avec la Direction des ressources humaines, le RSSI, le DPO et la conformité selon les priorités, les volumes et le calendrier de la Caisse.</p>
+ <div class="pager"><button class="btn ghost" data-go="prev">← Précédent</button><button class="btn" data-go="next">Fiche réflexe →</button></div>
+</section>
+
+<style>
+.fiche{counter-reset:f;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:10px 22px;margin:18px 0}
+.fiche div{counter-increment:f;display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;background:var(--paper);border-radius:10px;padding:12px 14px;font-size:15.5px}
+.fiche div::before{content:counter(f);font-family:"Cormorant Garamond",Georgia,serif;font-size:30px;font-weight:700;color:var(--goldt);line-height:1;text-align:center;font-variant-numeric:lining-nums}
+</style>
+<section class="ch" id="fiche" data-t="Fiche réflexe" data-d="3 min">
+ <div class="kick">Fiche pratique</div>
+ <h2>Les 10 réflexes de l'IA au travail</h2>
+ <p class="lead">Dans le dispositif complet, chaque collaborateur reçoit cette fiche, alignée sur la politique d'usage de l'IA et les outils autorisés par la Caisse.</p>
+ <div class="fiche"><div>J'utilise uniquement les outils d'IA autorisés par la Caisse, jamais avec un compte personnel.</div><div>Je ne confie jamais à une IA grand public une donnée client, RH ou confidentielle.</div><div>Retirer le nom ne suffit pas : IBAN, montants, adresse ou contexte permettent de retrouver la personne.</div><div>Je vérifie chaque chiffre, nom et référence produits par l'IA dans le document source.</div><div>Je reste responsable de ce que j'envoie ou je valide, même si l'IA l'a rédigé.</div><div>Je n'installe ni extension, ni application, ni transcripteur de réunion sans validation.</div><div>Je signale une erreur qui se répète dans un outil d'IA : elle peut toucher des centaines de dossiers.</div><div>Je signale sans délai une donnée copiée par erreur dans un outil non autorisé.</div><div>Une voix, une vidéo ou un document parfaits ne prouvent rien : je fais un contre-appel à un numéro connu.</div><div>En cas de doute sur un usage, je demande avant d'utiliser.</div></div>
+ <h3>Ressources de référence</h3>
+ <ul class="tick"><li>CNIL, recommandations sur l'intelligence artificielle : <a href="https://www.cnil.fr" target="_blank" rel="noopener">cnil.fr</a></li><li>ANSSI, recommandations de sécurité pour l'IA générative : <a href="https://cyber.gouv.fr" target="_blank" rel="noopener">cyber.gouv.fr</a></li><li>Assistance aux victimes et fiches pratiques : <a href="https://www.cybermalveillance.gouv.fr" target="_blank" rel="noopener">cybermalveillance.gouv.fr</a></li><li>Texte du règlement européen sur l'IA : <a href="https://eur-lex.europa.eu" target="_blank" rel="noopener">eur-lex.europa.eu</a></li></ul>
+ <div class="pager"><button class="btn ghost" data-go="prev">← Précédent</button><button class="btn" data-go="next">Quiz de validation →</button></div>
+</section>
+
+<style>
+.score{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center;background:var(--navy);color:#fff;border-radius:14px;padding:24px 28px;margin:10px 0 24px}
+.score .num{color:var(--gold);font-size:64px;margin:0}
+.score p{margin:0;color:#d6d7e0}
+.score h3{color:#fff}
+@media(max-width:520px){.score{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="ch" id="quiz" data-t="Quiz de validation" data-d="5 min">
+ <div class="kick">Évaluation · seuil de réussite 80 %</div>
+ <h2>Quiz de validation</h2>
+ <p class="lead">8 questions, une seule bonne réponse par question. Il faut 7 bonnes réponses pour valider. Vous pouvez recommencer autant que nécessaire.</p>
+ <div id="qres"></div><div id="qz"></div>
+ <div class="pager"><button class="btn ghost" data-go="prev">← Précédent</button><button class="btn gold" id="qok" disabled>Valider mes réponses</button></div>
+</section>
+
+<style>
+.arch{display:grid;gap:10px;margin:16px 0}
+.arch .r{display:grid;grid-template-columns:230px minmax(0,1fr);gap:18px;background:var(--paper);border-radius:12px;padding:16px 20px;box-shadow:0 1px 3px #0000000f}
+.arch .r h3{font-size:22px;margin:0}
+.arch .r p{margin:0;font-size:15.5px}
+.arch .r small{display:block;color:var(--mute);font-size:13.5px;margin-top:4px}
+.contact{background:var(--navy);color:#fff;border-radius:14px;padding:26px 30px;margin:26px 0 0}
+.contact h3{color:#fff}.contact p{color:#d6d7e0;margin-bottom:.4em}.contact b{color:var(--gold)}
+@media(max-width:700px){.arch .r{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="ch" id="dispositif" data-t="Le dispositif complet" data-d="3 min">
+ <div class="kick">Et ensuite</div>
+ <h2>Le dispositif complet, construit avec la Caisse</h2>
+ <p class="lead">Ce parcours découverte en donne un aperçu. Le dispositif définitif s'appuie sur la politique d'usage de l'IA de la Caisse, ses outils autorisés et ses cas réels, et s'articule avec les formations déjà en place.</p>
+ <div class="arch">
+  <div class="r"><div><h3>Tronc commun</h3><small>Tous les collaborateurs · 3 h en ligne</small></div><p>6 modules de 30 minutes : l'IA générative au travail ; ce qu'on ne confie jamais à une IA ; outils autorisés et IA fantôme ; vérifier ce que produit l'IA ; fraudes dopées à l'IA ; signaler un incident lié à l'IA. Quiz de validation à 80 % pour chaque module.</p></div>
+  <div class="r"><div><h3>Modules métiers</h3><small>1 h en ligne par population</small></div><p>Conseillers particuliers, conseillers professionnels, gestionnaires, siège et fonctions support, CODIR et Directoire, membres du COS.</p></div>
+  <div class="r"><div><h3>Ateliers pratiques</h3><small>Présentiel ou classe virtuelle</small></div><p>Classement de demandes réelles en feu vert, orange ou rouge, chasse aux erreurs de l'IA dans un dossier, contrôle de lots pré-traités, cartographie des usages par fonction.</p></div>
+  <div class="r"><div><h3>Gouvernance</h3><small>CODIR, Directoire et COS</small></div><p>Séance dirigeants, exercice de crise sur un incident lié à l'IA, et séance de 2 heures pour les membres du COS.</p></div>
+  <div class="r"><div><h3>Baromètre des usages</h3><small>En option, avant et après</small></div><p>Questionnaire anonyme pour mesurer les usages réels de l'IA, dont les outils non autorisés, et les progrès après la formation.</p></div>
+  <div class="r"><div><h3>Charte d'usage de l'IA</h3><small>En option, avec le CODIR</small></div><p>Construction ou mise à jour de la politique d'usage de l'IA de la Caisse, déclinée ensuite dans les modules.</p></div>
+  <div class="r"><div><h3>Suivi et preuves</h3><small>RH et contrôle interne</small></div><p>Taux de réalisation, résultats des quiz, attestations : des éléments pour démontrer la sensibilisation du personnel attendue par le règlement européen sur l'IA et par DORA.</p></div>
+ </div>
+ <div class="contact"><h3>Échangeons sur vos priorités</h3><p>Vanessa Bobezeau, Présidente d'Avens Conseil</p><p><b>vanessa.bobezeau@avensconseil.com</b> · <b>+33 7 59 55 80 07</b></p></div>
+ <p class="foot">Avens Conseil · organisme de formation certifié Qualiopi au titre des actions de formation · déclaration d'activité n° 11757776475. Parcours de démonstration, version du 22 décembre 2026. Les mises en situation sont des cas types. Les références réglementaires sont données à titre d'information et ne constituent pas un avis juridique.</p>
+ <div class="pager"><button class="btn ghost" data-go="prev">← Précédent</button><span></span></div>
+</section>
+
+</main></div>
+<script>
+{
+const F=[
+ {t:"Reformuler l'affiche annonçant les nouveaux horaires d'ouverture de l'agence.",a:"v",e:"Information publique, aucune donnée personnelle : usage possible avec l'outil d'IA autorisé."},
+ {t:"Traduire en anglais, dans un traducteur en ligne gratuit, le courrier d'un client qui mentionne son nom, son IBAN et son solde.",a:"r",e:"Données clients identifiables et secret bancaire, transmis à un service extérieur : jamais."},
+ {t:"Résumer une note interne de procédure qui ne contient aucune donnée client.",a:"o",e:"Information interne non sensible : uniquement dans l'outil validé par la Caisse, pas dans une IA grand public."},
+ {t:"Copier le relevé de compte d'un client dans l'appli d'IA de son téléphone pour repérer ses dépenses récurrentes.",a:"r",e:"Données bancaires d'un client, outil personnel non autorisé : c'est exactement le scénario de fuite à éviter."},
+ {t:"Demander à l'IA d'expliquer le fonctionnement général d'un plan d'épargne logement pour préparer un rendez-vous.",a:"v",e:"Notion générale, aucune donnée : possible, en vérifiant la réponse dans la documentation officielle de la Caisse."},
+ {t:"Faire rédiger le compte rendu de l'entretien annuel d'un collaborateur à partir de vos notes.",a:"r",e:"Données RH personnelles et appréciations : jamais dans une IA grand public, seulement dans un outil validé pour cet usage."},
+ {t:"Analyser le bilan d'une PME cliente en retirant seulement le nom de l'entreprise.",a:"r",e:"Chiffre d'affaires, secteur et ville suffisent à retrouver l'entreprise : retirer le nom n'anonymise pas."},
+ {t:"Mettre en forme, pour une réunion d'équipe, les chiffres agrégés et anonymes de l'agence.",a:"o",e:"Données internes agrégées : possible dans l'outil validé par la Caisse, pas ailleurs."}
+];
+const FL={v:"Feu vert",o:"Feu orange",r:"Feu rouge"};
+const C=[
+ {p:"Conseillers particuliers",t:"Le récapitulatif en 30 secondes",c:"Fin de journée. Un client vous demande un récapitulatif clair de ses frais bancaires de l'année. Vous avez ses relevés en PDF. Une collègue vous glisse : « Mets-les dans l'appli d'IA de ton téléphone, ça prend 30 secondes. »",
+  o:["Je le fais avec mon téléphone : c'est pour rendre service au client.","Je le fais, mais en retirant d'abord son nom des relevés.","Je prépare le récapitulatif avec les outils de la Caisse, et je n'utilise l'IA que si un outil autorisé le permet pour ces données.","Je m'envoie les relevés sur ma messagerie personnelle pour le faire tranquillement ce soir."],a:2,
+  e:"Les relevés sont des données bancaires couvertes par le secret professionnel. Une appli personnelle les fait sortir de la banque, sans retour possible. Retirer le nom ne suffit pas : l'IBAN et les opérations identifient le client. La messagerie personnelle pose le même problème."},
+ {p:"Conseillers professionnels",t:"La synthèse trop belle",c:"Vous préparez un comité de crédit. L'outil d'IA autorisé rédige la synthèse du dossier d'une PME. Elle mentionne une hausse de 18 % du chiffre d'affaires et une certification qualité du client. Vous ne vous souvenez pas de cette certification.",
+  o:["Je reprends la synthèse telle quelle : l'outil est autorisé.","Je retrouve chaque chiffre et chaque fait dans les documents du dossier, je corrige ce qui n'y figure pas, puis je signe.","Je supprime les chiffres pour ne garder que le texte.","Je demande à l'IA si elle est sûre de ce qu'elle a écrit."],a:1,
+  e:"Un outil autorisé protège les données, pas l'exactitude. L'IA peut inventer un fait plausible avec aplomb, et lui demander confirmation ne prouve rien : elle peut répéter son erreur. Ce qui part en comité engage le conseiller."},
+ {p:"Gestionnaires",t:"L'erreur qui se répète",c:"Depuis la mise en place d'un outil qui pré-remplit les dossiers de succession, votre équipe en valide 40 par jour au lieu de 25. Vous remarquez que le jour et le mois de la date de décès sont inversés sur deux dossiers.",
+  o:["Je corrige ces deux dossiers et je continue.","Je n'utilise plus l'outil, sans rien dire.","Rien à signaler : l'outil a été validé par la Caisse.","Je signale l'anomalie à mon responsable et à l'équipe en charge de l'outil, et je fais vérifier les dossiers déjà validés du même lot."],a:3,
+  e:"Une erreur d'outil se reproduit à grande échelle. Corriger seulement ce qu'on voit laisse passer les autres dossiers. Le contrôle humain consiste à vérifier vraiment, et à signaler pour que la cause soit corrigée."},
+ {p:"Siège et fonctions support",t:"L'essai gratuit du recrutement",c:"Le service recrutement reçoit 600 candidatures pour des postes de conseillers. Un éditeur propose un outil d'IA qui classe les CV et écarte automatiquement les moins bons, en essai gratuit, activable dès demain.",
+  o:["Je soumets le projet au circuit prévu (conformité, DPO, RSSI, achats) avant toute utilisation.","J'active l'essai : c'est gratuit et sans engagement.","Je l'utilise seulement pour le premier tri, puis je regarde les CV retenus.","J'envoie un e-mail aux candidats pour leur demander leur accord."],a:0,
+  e:"Un outil qui trie des candidatures est classé à haut risque par le règlement européen sur l'IA. Il traite des données personnelles et fait de l'éditeur un prestataire informatique à encadrer. Un essai gratuit reste un traitement de données réelles par un tiers."},
+ {p:"CODIR et Directoire",t:"Des semaines de copier-coller",c:"Le RSSI vous informe qu'un collaborateur a copié, pendant plusieurs semaines, des extraits de dossiers clients dans un assistant d'IA grand public, avec un compte personnel. Il voulait gagner du temps.",
+  o:["Une sanction rapide, et on n'en parle plus.","J'interdis toute forme d'IA dans la Caisse dès aujourd'hui.","J'active la procédure d'incident : évaluer les données exposées avec le DPO, décider d'une notification à la CNIL dans les 72 heures s'il y a un risque, et comprendre pourquoi aucun outil autorisé ne répondait au besoin.","J'attends de voir si des données apparaissent quelque part."],a:2,
+  e:"C'est une violation potentielle de données personnelles : le délai de notification court. Interdire toute IA pousse les usages dans l'ombre ; la vraie réponse combine traitement de l'incident, outil autorisé et règles claires. C'est l'objet de l'exercice proposé à la direction."},
+ {p:"Membres du COS",t:"La question qui compte",c:"En séance, le Directoire présente le déploiement d'un assistant d'IA à l'ensemble des conseillers d'ici six mois. Vous avez une question à poser.",
+  o:["Combien coûte la licence ?","Nos concurrents l'ont-ils déjà fait ?","Quels usages seront autorisés, quelles données y entreront, qui contrôle et comment les collaborateurs seront-ils formés ?","Quand sera-t-il disponible ?"],a:2,
+  e:"La supervision porte sur les risques : périmètre d'usage, données, contrôle et formation. C'est aussi ce que le règlement européen sur l'IA et DORA attendent de la gouvernance."}
+];
+const P=[
+ {id:"part",t:"Conseillers particuliers",s:"Conseillers clientèle, chargés d'accueil, agences et centre de relation client",h:7.5,
+  r:["Données clients et secret bancaire face aux outils d'IA","Tentation d'utiliser une appli d'IA personnelle pour aller plus vite","Transparence envers le client quand l'IA intervient","Voix et documents de clients générés par IA"],
+  m:["Les usages de l'IA autorisés en agence","Préparer un rendez-vous ou un courrier avec l'IA sans exposer de données","Expliquer au client le rôle de l'IA","Repérer un faux document généré par IA"],
+  f:"Tronc commun en ligne (3 h) + module métier en ligne (1 h) + atelier d'une demi-journée, en agence ou en classe virtuelle",
+  a:"Feu vert, orange, rouge : 15 demandes réelles d'agence (rédiger un mail, résumer un relevé, traduire un courrier…) à classer selon les données en jeu et l'outil autorisé."},
+ {id:"pro",t:"Conseillers professionnels",s:"Chargés d'affaires professionnels, entreprises et gestion privée",h:7.5,
+  r:["Bilans, liasses fiscales et prévisionnels des clients professionnels","Synthèses et analyses financières rédigées par l'IA","Faux bilans et faux justificatifs générés par IA","Clients professionnels qui s'interrogent sur leurs propres usages de l'IA"],
+  m:["Analyse financière assistée : ce qu'on délègue, ce qu'on vérifie","Pourquoi retirer le nom n'anonymise pas","Détecter un document financier généré par IA","Sensibiliser ses clients professionnels aux risques de l'IA"],
+  f:"Tronc commun en ligne (3 h) + module métier en ligne (1 h) + atelier d'une demi-journée",
+  a:"Analyser un dossier professionnel avec un outil autorisé, puis retrouver les erreurs et les inventions de l'IA avant le comité de crédit."},
+ {id:"gest",t:"Gestionnaires",s:"Back-office, middle-office, traitement des opérations, successions, crédits",h:7,
+  r:["Dossiers traités ou pré-remplis par des outils d'IA","Erreurs reproduites sur des centaines de dossiers","Contrôle humain qui se réduit à une validation de principe","Justificatifs générés par IA dans les flux"],
+  m:["Contrôle humain : ce que valider veut dire","Repérer et signaler une erreur systématique","Contrôle par échantillon","Justificatifs falsifiés par IA"],
+  f:"Tronc commun en ligne (3 h) + module métier en ligne (1 h) + atelier de 3 h",
+  a:"Contrôler un lot de dossiers pré-traités par IA, repérer les erreurs en série et décider quand alerter."},
+ {id:"siege",t:"Siège et fonctions support",s:"Ressources humaines, achats, finance, communication, juridique, marketing",h:7,
+  r:["RH : outils de tri de candidatures, classés à haut risque","Achats : contrats avec les éditeurs d'IA, prestataires informatiques au sens de DORA","Communication : contenus générés par IA et obligations de transparence","Juridique et conformité : registre des usages de l'IA"],
+  m:["Classer un usage de l'IA par niveau de risque","Acheter une solution d'IA : questions et clauses essentielles","Contenus générés : quand et comment les signaler","Données RH et IA"],
+  f:"Tronc commun en ligne (3 h) + module métier en ligne (1 h) + atelier de 3 h par fonction",
+  a:"Recenser les usages d'IA de sa fonction, existants ou souhaités, et les classer par niveau de risque avec les suites à donner."},
+ {id:"codir",t:"CODIR et Directoire",s:"Membres du Directoire et du comité de direction",h:10,
+  r:["Politique d'usage de l'IA et arbitrage entre outils du groupe et outils locaux","Registre des usages et rôles du RSSI, du DPO et de la conformité","Articulation du règlement européen sur l'IA, de DORA et du RGPD","Incident lié à l'IA : fuite de données, réponse erronée à des clients"],
+  m:["Gouverner l'IA : responsabilités de la direction","Construire la politique d'usage de l'IA","Piloter les risques : indicateurs et contrôle","Décider en cas d'incident lié à l'IA"],
+  f:"Tronc commun en ligne (3 h) + séance dirigeants (3 h) + exercice de crise sur table (4 h)",
+  a:"Exercice de crise : des données clients copiées pendant des semaines dans une IA grand public, puis un assistant qui donne une fausse information à des clients."},
+ {id:"cos",t:"Membres du COS",s:"Conseil d'orientation et de surveillance",h:2,
+  r:["Supervision des risques liés à l'IA et au numérique","Décisions de déploiement d'outils d'IA à grande échelle","Exposition de la Caisse en cas d'incident"],
+  m:["L'IA et ses risques en deux heures","Ce que le règlement sur l'IA et DORA attendent de la gouvernance","Les questions à poser au Directoire","Lire un tableau de bord des usages de l'IA"],
+  f:"Séance de 2 h en présentiel, avant ou après un conseil ; tronc commun en ligne en option",
+  a:"Les dix questions à poser au Directoire avant de déployer un outil d'IA, et ce que doivent contenir les réponses."}
+];
+const Q=[
+ ["Depuis quand le règlement européen sur l'IA demande-t-il aux entreprises qui utilisent l'IA d'agir pour que leur personnel la maîtrise ?",["Depuis le 2 février 2025","À partir du 2 décembre 2027","À partir de 2030","Uniquement pour les fournisseurs d'IA"],0,"L'obligation de maîtrise de l'IA (article 4) s'applique depuis le 2 février 2025 ; sa rédaction a été revue en 2026."],
+ ["Vous retirez le nom d'un client de son relevé avant de le copier dans une IA grand public. Est-ce suffisant ?",["Oui, la donnée devient anonyme","Oui, si vous supprimez ensuite la conversation","Non : IBAN, montants et opérations permettent de retrouver le client, et la donnée sort de la banque","Oui, si l'appli est payante"],2,"Une anonymisation faite à la main laisse presque toujours la personne identifiable."],
+ ["L'outil d'IA autorisé cite un chiffre que vous ne retrouvez pas dans le dossier. Vous :",["le gardez, l'outil est validé ;","demandez à l'IA de confirmer ;","le retrouvez dans la source, sinon vous le supprimez ou le corrigez ;","l'arrondissez."],2,"Un outil autorisé protège les données, pas l'exactitude de ce qu'il produit."],
+ ["Une extension de navigateur gratuite propose de résumer vos e-mails. Vous :",["l'installez, elle fait gagner du temps ;","ne l'installez pas sans validation : elle lit tout ce qui s'affiche ;","l'installez sur votre poste personnel seulement ;","l'installez en désactivant l'historique."],1,"C'est une forme courante d'IA fantôme, qui donne accès aux contenus affichés, y compris les dossiers clients."],
+ ["Un outil qui trie des candidatures et écarte automatiquement des CV est, pour le règlement européen sur l'IA :",["un outil sans enjeu particulier ;","un système d'IA interdit ;","un système d'IA à haut risque ;","un outil réservé aux grandes entreprises."],2,"Le recrutement figure parmi les usages à haut risque ; les obligations correspondantes s'appliquent au 2 décembre 2027."],
+ ["Vous constatez la même erreur sur plusieurs dossiers pré-remplis par un outil d'IA. Vous :",["corrigez ceux que vous voyez ;","signalez l'anomalie et faites vérifier le lot ;","attendez que d'autres la remarquent ;","arrêtez d'utiliser l'outil sans rien dire."],1,"Une erreur d'outil se reproduit à grande échelle : seul le signalement permet d'en corriger la cause."],
+ ["Un collaborateur a copié des données clients dans une IA grand public. Quelle est la bonne réaction de la direction ?",["Une sanction, sans autre suite","Activer la procédure d'incident avec le DPO et évaluer une notification à la CNIL","Interdire toute IA","Attendre de voir si des données fuitent"],1,"Une violation de données personnelles peut devoir être notifiée à la CNIL dans les 72 heures."],
+ ["La voix parfaite de votre directeur vous demande au téléphone un virement urgent et confidentiel. Vous :",["exécutez : vous reconnaissez sa voix ;","demandez une confirmation par e-mail ;","faites un contre-appel à son numéro habituel avant toute action ;","exécutez la moitié du montant."],2,"Une voix se clone en quelques secondes ; seul le contre-appel par un canal connu permet de vérifier."]
+];
+const KEY="avens-cecaz-ia-v1";
+const secs=[...document.querySelectorAll("section.ch")];
+let S={cur:secs[0].id,done:[],fx:{},cases:{},quiz:{},sent:false,p:0};
+try{const r=localStorage.getItem(KEY);if(r)Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const toc=document.getElementById("toc"),pbar=document.getElementById("pbar");
+const L="ABCD";
+function drawToc(){
+ toc.innerHTML=secs.map(s=>{const d=S.done.includes(s.id);return `<li class="${d?"done":""}"><button data-id="${s.id}" aria-current="${s.id===S.cur}"><span class="ck">${d?"✓":""}</span><span>${s.dataset.t}<span class="dur">${s.dataset.d}</span></span></button></li>`}).join("");
+ pbar.style.width=Math.round(S.done.length/secs.length*100)+"%";
+}
+function show(id,top){
+ if(!secs.some(s=>s.id===id))id=secs[0].id;
+ S.cur=id;secs.forEach(s=>s.classList.toggle("on",s.id===id));drawToc();save();
+ if(top)window.scrollTo(0,0);
+}
+function step(d){
+ const i=secs.findIndex(s=>s.id===S.cur);
+ if(d>0&&!S.done.includes(S.cur))S.done.push(S.cur);
+ const n=secs[i+d];if(n)show(n.id,true);else{drawToc();save()}
+}
+document.addEventListener("click",e=>{
+ const g=e.target.closest("[data-go]");if(g){step(g.dataset.go==="next"?1:-1);return}
+ const t=e.target.closest("#toc button");if(t)show(t.dataset.id,true);
+});
+const fxEl=document.getElementById("fx"),fxs=document.getElementById("fxs");
+function drawF(){
+ fxEl.innerHTML=F.map((f,i)=>{
+  const ch=S.fx[i],dn=ch!==undefined;
+  return `<div class="item"><p>${i+1}. ${f.t}</p><div class="row">${["v","o","r"].map(k=>`<button data-f="${i}" data-k="${k}" ${dn?"disabled":""} class="${dn?(k===f.a?"good":(k===ch?"bad":"")):""}"><i class="dot ${k}"></i>${FL[k]}</button>`).join("")}</div>${dn?`<div class="fbk ${ch===f.a?"good":"bad"}"><b>${ch===f.a?"Bien classé.":"Réponse attendue : "+FL[f.a]+"."}</b>${f.e}</div>`:""}</div>`;
+ }).join("")+`<p><button class="btn ghost" id="freset">Recommencer le classement</button></p>`;
+ const n=Object.keys(S.fx).length,ok=F.filter((f,i)=>S.fx[i]===f.a).length;
+ fxs.textContent=n?ok+" demande"+(ok>1?"s":"")+" bien classée"+(ok>1?"s":"")+" sur "+n+" traitée"+(n>1?"s":"")+" (8 au total)":"";
+}
+fxEl.addEventListener("click",e=>{
+ const b=e.target.closest("button[data-f]");
+ if(b&&!b.disabled){S.fx[b.dataset.f]=b.dataset.k;save();drawF();return}
+ if(e.target.closest("#freset")){S.fx={};save();drawF()}
+});
+const ptabs=document.getElementById("ptabs"),ppanel=document.getElementById("ppanel");
+ptabs.innerHTML=P.map((p,i)=>`<button role="tab" id="pt-${p.id}" aria-controls="ppanel" data-p="${i}">${p.t}</button>`).join("");
+function drawP(i){
+ const p=P[i];S.p=i;
+ ptabs.querySelectorAll("button").forEach((b,j)=>{b.setAttribute("aria-selected",j===i);b.tabIndex=j===i?0:-1});
+ ppanel.setAttribute("aria-labelledby","pt-"+p.id);
+ const li=a=>a.map(x=>`<li>${x}</li>`).join("");
+ ppanel.innerHTML=`<h3>${p.t}</h3><p class="sub">${p.s}</p><div class="pgrid"><div><h4>Ce qui est en jeu</h4><ul class="tick">${li(p.r)}</ul></div><div><h4>Ce qu'ils apprennent</h4><ul class="tick">${li(p.m)}</ul></div></div><dl class="kv"><dt>Format</dt><dd>${p.f}</dd><dt>Atelier phare</dt><dd>${p.a}</dd></dl>`;
+}
+ptabs.addEventListener("click",e=>{const b=e.target.closest("button[data-p]");if(b){drawP(+b.dataset.p);save()}});
+ptabs.addEventListener("keydown",e=>{
+ if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;
+ const n=(S.p+(e.key==="ArrowRight"?1:-1)+P.length)%P.length;drawP(n);save();ptabs.querySelectorAll("button")[n].focus();
+});
+const fh=h=>{const H=Math.floor(h),m=Math.round((h-H)*60);return H+" h"+(m?" "+String(m).padStart(2,"0"):"")};
+document.getElementById("vol").innerHTML=P.map(p=>`<div class="step"><span>${p.t}</span><div class="bar"><span style="width:${p.h*10}%"></span></div><b>${fh(p.h)}</b></div>`).join("");
+const ce=document.getElementById("cases");
+function drawC(){
+ ce.innerHTML=C.map((c,i)=>{
+  const ch=S.cases[i],dn=ch!==undefined;
+  return `<div class="q"><span class="tag">${c.p}</span><h3>${i+1}. ${c.t}</h3><div class="ctx">${c.c}</div><div class="opts">${c.o.map((o,j)=>`<button data-c="${i}" data-o="${j}" ${dn?"disabled":""} class="${dn?(j===c.a?"good":(j===ch?"bad":"")):""}"><span class="l">${L[j]}</span><span>${o}</span></button>`).join("")}</div>${dn?`<div class="fbk ${ch===c.a?"good":"bad"}"><b>${ch===c.a?"Bonne réaction.":"Ce n'est pas la meilleure réaction."}</b>${c.e}</div>`:""}</div>`;
+ }).join("")+`<p><button class="btn ghost" id="creset">Recommencer les mises en situation</button></p>`;
+}
+ce.addEventListener("click",e=>{
+ const b=e.target.closest("button[data-c]");
+ if(b&&!b.disabled){S.cases[b.dataset.c]=+b.dataset.o;save();drawC();return}
+ if(e.target.closest("#creset")){S.cases={};save();drawC()}
+});
+const qz=document.getElementById("qz"),qok=document.getElementById("qok"),qres=document.getElementById("qres");
+function drawQ(){
+ qz.innerHTML=Q.map((q,i)=>{
+  const ch=S.quiz[i];
+  return `<div class="q"><h3>${i+1}. ${q[0]}</h3><div class="opts">${q[1].map((o,j)=>{let cl="";if(S.sent){if(j===q[2])cl="good";else if(j===ch)cl="bad"}return `<button data-q="${i}" data-o="${j}" aria-pressed="${ch===j}" class="${cl}" ${S.sent?"disabled":""}><span class="l">${L[j]}</span><span>${o}</span></button>`}).join("")}</div>${S.sent?`<div class="fbk ${ch===q[2]?"good":"bad"}"><b>${ch===q[2]?"Exact.":"Réponse attendue : "+q[1][q[2]]}</b>${q[3]}</div>`:""}</div>`;
+ }).join("");
+ const n=Object.keys(S.quiz).length;
+ qok.disabled=S.sent||n<Q.length;
+ qok.textContent=S.sent?"Réponses validées":"Valider mes réponses ("+n+"/"+Q.length+")";
+ if(S.sent){
+  const sc=Q.filter((q,i)=>S.quiz[i]===q[2]).length,ok=sc>=7;
+  qres.innerHTML=`<div class="score"><div class="num">${sc}/${Q.length}</div><div><h3>${ok?"Parcours découverte validé":"Pas encore validé"}</h3><p>${ok?"Vous avez acquis les réflexes essentiels. Dernière étape : découvrez le dispositif complet proposé à la Caisse.":"Il faut 7 bonnes réponses sur 8. Relisez les explications ci-dessous, puis recommencez."}</p><p style="margin-top:14px"><button class="btn gold" id="qagain">Recommencer le quiz</button></p></div></div>`;
+ }else qres.innerHTML="";
+}
+qz.addEventListener("click",e=>{
+ const b=e.target.closest("button[data-q]");
+ if(!b||S.sent)return;S.quiz[b.dataset.q]=+b.dataset.o;save();drawQ();
+});
+qok.addEventListener("click",()=>{
+ if(Object.keys(S.quiz).length<Q.length)return;
+ S.sent=true;if(!S.done.includes("quiz"))S.done.push("quiz");save();drawQ();drawToc();qres.scrollIntoView({block:"start"});
+});
+qres.addEventListener("click",e=>{if(e.target.closest("#qagain")){S.quiz={};S.sent=false;save();drawQ();window.scrollTo(0,0)}});
+drawF();drawC();drawQ();drawP(S.p>=0&&S.p<P.length?S.p:0);show(S.cur,false);
+}
+</script>
+</body>
+</html>
